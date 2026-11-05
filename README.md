@@ -1,17 +1,113 @@
-# skillswap
+# SkillSwap
 
-A new Flutter project.
+Application mobile Flutter d'entraide entre étudiants : on propose des séances d'aide dans ce qu'on maîtrise et on réserve celles des autres avec des crédits.
 
-## Getting Started
+Projet d'équipe de 3 : **Mariem**, **Eya**, **Wiem**. Durée : 4 semaines (3 novembre au 1er décembre 2026).
 
-This project is a starting point for a Flutter application.
+## Où en est le projet
 
-A few resources to get you started if this is your first Flutter project:
+| Tâche | Responsable | État |
+|---|---|---|
+| Setup : Flutter, GitHub, Firebase, dossiers, modèles, routes | Mariem | Terminée |
+| Thème clair/sombre et composants partagés | Mariem | Terminée |
+| Authentification : email, Google, crédits de bienvenue | Mariem | Terminée |
+| Splash et Onboarding | Mariem | À faire |
+| Navigation (BottomNavigationBar, Drawer) | Mariem | À faire |
+| Langues FR/EN/AR et RTL, thème conservé | Mariem | À faire |
+| Profil et Paramètres | Mariem | À faire |
+| NotificationService | Mariem | À faire |
+| Quiz du jour et publicités | Mariem | À faire |
+| Bonus : assistant IA Gemini | Mariem | À faire |
+| Catalogue, découverte, avis (offres, Explorer, profil tuteur, hors ligne) | Eya | À compléter |
+| Réservation, crédits, séances, notifications, paiement | Wiem | À compléter |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Technologies
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter, Firebase (Authentication, Cloud Firestore, Messaging), Provider pour l'état, architecture « feature-first » avec le pattern repository.
+
+Principaux packages : `firebase_core`, `firebase_auth`, `cloud_firestore`, `firebase_messaging`, `google_sign_in`, `provider`, `intl`, `shared_preferences`, `http`, `flutter_local_notifications`, `lottie`, `google_fonts`, `google_mobile_ads`, `flutter_rating_bar`.
+
+> `google_fonts` est volontairement fixé en version 8.x : la version 9 est incompatible avec le thème actuel du projet.
+
+## Installation sur un nouvel ordinateur
+
+1. Cloner : `git clone https://github.com/wiem-b-salem/skillswap.git`, puis `cd skillswap`.
+2. Aller sur la branche d'intégration : `git checkout develop`, puis créer sa branche : `git checkout -b <prénom>`.
+3. Installer les packages : `flutter pub get`.
+4. Ajouter son empreinte SHA-1 dans Firebase (pour Google Sign-In) : dans le dossier `android`, `gradlew signingReport`, copier la ligne `SHA1` de `Variant: debug`, puis dans la console Firebase : Paramètres du projet, application `skillswap (android)`, Ajouter une empreinte. Prévenir Mariem, qui régénère `google-services.json`.
+5. Brancher un téléphone Android avec le débogage USB activé et lancer `flutter run`.
+
+Android uniquement : Firebase n'est configuré que pour Android.
+
+## Organisation Git
+
+- `main` : version finale complète. **Personne n'y travaille.**
+- `develop` : intégration du travail de l'équipe.
+- `mariem`, `eya`, `wiem` : une branche par personne. On travaille uniquement sur sa branche.
+- Chaque vendredi (et à chaque livrable utile aux autres) : Pull Request de sa branche vers `develop`, relue puis fusionnée.
+- Après une fusion, chacune met sa branche à jour : `git checkout develop`, `git pull`, `git checkout <sa-branche>`, `git merge develop`, puis `flutter pub get`.
+- Messages de commit : `feat:`, `fix:`, `chore:`, `docs:`.
+- Ne jamais pousser directement sur `main` ou `develop`.
+
+## Architecture et dossiers
+
+```
+lib/
+├─ main.dart                 initialisation de Firebase
+├─ app.dart                  MaterialApp, thèmes, providers, routes
+├─ firebase_options.dart     généré par FlutterFire (Android)
+├─ core/
+│  ├─ routes/app_routes.dart       noms de routes de toute l'application
+│  ├─ theme/                       AppColors, AppTheme (clair et sombre)
+│  ├─ widgets/                     composants partagés (import : widgets.dart)
+│  ├─ models/                      modèles Firestore et constantes
+│  └─ utils/                       validateurs, dates Firestore
+└─ features/
+   ├─ auth/                        Mariem (data, providers, screens)
+   ├─ offers, explore, reviews     Eya
+   └─ bookings, wallet, notifications   Wiem
+```
+
+Chacune ne modifie que ses propres dossiers `features`. Les fichiers de `core/`, `app.dart` et `pubspec.yaml` sont gérés par Mariem : demander avant de les modifier.
+
+## Base de données Firestore
+
+Collections : `users` (id = uid Firebase), `offers`, `bookings`, `reviews`, `transactions`.
+Les modèles Dart sont dans `lib/core/models/` : `UserModel`, `OfferModel`, `BookingModel`, `ReviewModel`, `TransactionModel`, avec `fromMap(map, id)` et `toMap()`. Les valeurs fixes (rôles, statuts, types de transaction) sont dans `model_constants.dart` : ne jamais écrire `'pending'` à la main, utiliser `BookingStatus.pending`.
+
+Règle des crédits : 10 crédits de bienvenue à l'inscription ; le prix est débité de l'élève à la réservation ; remboursement si refus ou annulation ; le tuteur est crédité quand la séance est marquée terminée. Chaque mouvement crée une `transaction`.
+
+## Routes
+
+Les noms de routes sont dans `AppRoutes` (`lib/core/routes/app_routes.dart`), avec l'argument attendu en commentaire. Exemple : `Navigator.pushNamed(context, AppRoutes.offerDetail, arguments: offerId);`.
+Les routes `login` et `register` sont déjà branchées dans `app.dart`. Les autres routes sont à ajouter par la personne qui crée l'écran.
+
+## Utiliser le thème et les composants
+
+Import unique : `import '../../../core/widgets/widgets.dart';` (adapter le nombre de `../`).
+Composants : `AppButton` (plein, `outlined`, `isLoading`, `icon`), `AppTextField` (`isPassword`, `validator`), `AppCard`, `LoadingIndicator`, `EmptyState`, `ErrorView`.
+Couleurs : `AppColors` ; thème : `AppTheme`. Ne pas écrire de couleurs en dur dans les écrans.
+Les validateurs de formulaire sont dans `Validators` (`lib/core/utils/validators.dart`).
+
+## Savoir qui est connecté
+
+```dart
+import 'package:provider/provider.dart';
+import '<chemin>/features/auth/providers/auth_provider.dart';
+
+final user = context.watch<AuthProvider>().user; // UserModel? (null si non connecté)
+final uid = context.read<AuthProvider>().user!.uid;
+```
+
+L'écran de départ est choisi par `AuthGate` : chargement, Connexion si personne n'est connecté, sinon l'accueil. L'accueil actuel (`HomePlaceholderScreen`) est **provisoire** : il sera remplacé par la navigation (tâche 5).
+
+## Ajouter son provider
+
+Dans `lib/app.dart`, ajouter une ligne dans la liste `providers` du `MultiProvider`, par exemple `ChangeNotifierProvider(create: (_) => BookingProvider())`. Ce fichier est partagé : en cas de conflit, garder les deux lignes.
+
+## Points à connaître
+
+- Les textes des écrans sont pour l'instant écrits en français dans le code : ils seront remplacés par des traductions FR/EN/AR (tâche 6).
+- Firestore est en « mode test » (règles ouvertes) : elles expirent après 30 jours. Les vraies règles de sécurité seront ajoutées avant la fin du projet.
+- Une identification AdMob **de test** est utilisée : aucune publicité réelle.
+- Les clés secrètes (Gemini, Stripe) ne doivent jamais être poussées sur GitHub.
