@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 
+import 'core/theme/app_theme.dart';
+
+
 class SkillSwapApp extends StatelessWidget {
   const SkillSwapApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'SkillSwap',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: Center(child: Text('SkillSwap')),
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
+      home: const Scaffold(body: Center(child: Text('SkillSwap'))),
     );
   }
 }
