@@ -1,0 +1,5 @@
+package com.tekup.skillswap
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

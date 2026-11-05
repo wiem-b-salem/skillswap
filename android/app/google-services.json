@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "319429248205",
+    "project_id": "skillswap-b0e9f",
+    "storage_bucket": "skillswap-b0e9f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:319429248205:android:b18bde535feecc538c1584",
+        "android_client_info": {
+          "package_name": "com.tekup.skillswap"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "319429248205-4bc8mt6aggb5143rme2n6c9gcsvtos26.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKNaFoNGiQl5XSGIchyvY1PxS_4dkrSJU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "319429248205-4bc8mt6aggb5143rme2n6c9gcsvtos26.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "319429248205-4g9qm5unsupdd7cuum5a413r809qcgka.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.tekup.skillswap"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
