@@ -11,7 +11,7 @@ Projet d'équipe de 3 : **Mariem**, **Eya**, **Wiem**. Durée : 4 semaines (3 no
 | Setup : Flutter, GitHub, Firebase, dossiers, modèles, routes | Mariem | Terminée |
 | Thème clair/sombre et composants partagés | Mariem | Terminée |
 | Authentification : email, Google, crédits de bienvenue | Mariem | Terminée |
-| Splash et Onboarding | Mariem | À faire |
+| Splash (Lottie) et Onboarding | Mariem | Terminée |
 | Navigation (BottomNavigationBar, Drawer) | Mariem | À faire |
 | Langues FR/EN/AR et RTL, thème conservé | Mariem | À faire |
 | Profil et Paramètres | Mariem | À faire |
@@ -88,6 +88,18 @@ Import unique : `import '../../../core/widgets/widgets.dart';` (adapter le nombr
 Composants : `AppButton` (plein, `outlined`, `isLoading`, `icon`), `AppTextField` (`isPassword`, `validator`), `AppCard`, `LoadingIndicator`, `EmptyState`, `ErrorView`.
 Couleurs : `AppColors` ; thème : `AppTheme`. Ne pas écrire de couleurs en dur dans les écrans.
 Les validateurs de formulaire sont dans `Validators` (`lib/core/utils/validators.dart`).
+
+## Démarrage de l'application
+
+1. `SplashScreen` : animation Lottie (`assets/lottie/splash.json`) pendant environ 2,4 secondes.
+2. Première ouverture : `OnboardingScreen` (3 pages : Apprends, Partage, Gagne). Un indicateur est mémorisé dans `shared_preferences` (clé `onboarding_done`), l'Onboarding n'est donc plus affiché ensuite.
+3. Ensuite : `AuthGate` (route `AppRoutes.home`), qui affiche la Connexion si personne n'est connecté, sinon l'accueil.
+
+Pour revoir l'Onboarding pendant les tests : effacer les données de l'application dans les réglages Android.
+
+## Animations Lottie
+
+Les animations sont dans `assets/lottie/` (dossier déjà déclaré dans `pubspec.yaml`). Pour en ajouter une (par exemple celle de l'écran de confirmation), déposer le fichier `.json` dans ce dossier et l'utiliser avec `Lottie.asset('assets/lottie/<nom>.json', repeat: false)`. Après avoir récupéré la dernière version de `develop`, lancer `flutter pub get`.
 
 ## Savoir qui est connecté
 
