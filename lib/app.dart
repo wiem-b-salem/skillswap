@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'features/bookings/screens/booking_loader_screen.dart';
 import 'core/routes/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/providers/auth_provider.dart';
@@ -29,6 +29,7 @@ class SkillSwapApp extends StatelessWidget {
           AppRoutes.home: (_) => const AuthGate(),
           AppRoutes.login: (_) => const LoginScreen(),
           AppRoutes.register: (_) => const RegisterScreen(),
+          AppRoutes.booking: (context) => BookingLoaderScreen(offerId: ModalRoute.of(context)!.settings.arguments as String,),
         },
       ),
     );
