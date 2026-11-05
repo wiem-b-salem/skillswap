@@ -10,6 +10,8 @@ import 'features/auth/screens/register_screen.dart';
 import 'features/onboarding/screens/onboarding_screen.dart';
 import 'features/splash/screens/splash_screen.dart';
 import 'features/bookings/providers/booking_provider.dart';
+import 'features/bookings/screens/payment_screen.dart';
+import 'core/models/booking_model.dart';
 
 class SkillSwapApp extends StatelessWidget {
   const SkillSwapApp({super.key});
@@ -34,6 +36,7 @@ class SkillSwapApp extends StatelessWidget {
           AppRoutes.login: (_) => const LoginScreen(),
           AppRoutes.register: (_) => const RegisterScreen(),
           AppRoutes.booking: (context) => BookingLoaderScreen(offerId: ModalRoute.of(context)!.settings.arguments as String,),
+          AppRoutes.payment: (context) => PaymentScreen(draft: ModalRoute.of(context)!.settings.arguments as BookingModel,),
         },
       ),
     );
