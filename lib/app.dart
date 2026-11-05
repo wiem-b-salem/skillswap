@@ -7,6 +7,8 @@ import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/screens/auth_gate.dart';
 import 'features/auth/screens/login_screen.dart';
 import 'features/auth/screens/register_screen.dart';
+import 'features/onboarding/screens/onboarding_screen.dart';
+import 'features/splash/screens/splash_screen.dart';
 
 class SkillSwapApp extends StatelessWidget {
   const SkillSwapApp({super.key});
@@ -21,8 +23,10 @@ class SkillSwapApp extends StatelessWidget {
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: ThemeMode.system,
-        home: const AuthGate(),
+        home: const SplashScreen(),
         routes: {
+          AppRoutes.onboarding: (_) => const OnboardingScreen(),
+          AppRoutes.home: (_) => const AuthGate(),
           AppRoutes.login: (_) => const LoginScreen(),
           AppRoutes.register: (_) => const RegisterScreen(),
         },
