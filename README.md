@@ -13,8 +13,8 @@ Projet d'équipe de 3 : **Mariem**, **Eya**, **Wiem**. Durée : 4 semaines (3 no
 | Authentification : email, Google, crédits de bienvenue | Mariem | Terminée |
 | Splash (Lottie) et Onboarding | Mariem | Terminée |
 | Navigation (BottomNavigationBar, Drawer) | Mariem | Terminée |
-| Langues FR/EN/AR et RTL, thème conservé | Mariem | À faire |
-| Profil et Paramètres | Mariem | À faire |
+| | Langues FR/EN/AR et RTL, thème conservé | Mariem | Terminée |
+| Profil et Paramètres | Mariem | Terminée |
 | NotificationService | Mariem | À faire |
 | Quiz du jour et publicités | Mariem | À faire |
 | Bonus : assistant IA Gemini | Mariem | À faire |
@@ -120,6 +120,18 @@ Navigator.of(context).pushNamed(AppRoutes.offerDetail, arguments: offer.id);
 Depuis un onglet, la page s'ouvre dans la pile de l'onglet (la barre du bas reste visible). Les pages ouvertes depuis le menu latéral s'ouvrent en plein écran.
 
 Ne modifier que les lignes qui portent son prénom dans ces deux fichiers, pour éviter les conflits. Les noms de routes sont dans `AppRoutes`.
+
+## Traductions FR/EN/AR et affichage RTL
+
+- Le texte s'écrit **en français dans le code**, avec `context.tr('Texte')` (import : `core/l10n/app_localizations.dart`). Avec des variables : `context.tr('Bonjour {name}', {'name': nom})`.
+- La traduction se met dans **son propre fichier** : `strings_common.dart` (Mariem), `strings_eya.dart` (Eya), `strings_wiem.dart` (Wiem), au format `'Texte en français': ['English', 'العربية'],`.
+- Un texte sans traduction s'affiche en français : rien ne plante.
+- L'arabe passe automatiquement de droite à gauche. Pour que vos écrans s'adaptent : utiliser `EdgeInsetsDirectional`, `AlignmentDirectional` et `TextAlign.start`/`end`, éviter `left` et `right`.
+- Les messages de validation des formulaires sont traduits automatiquement par `AppTextField`.
+
+## Langue et thème
+
+`SettingsProvider` (`lib/features/settings/providers/`) garde la langue (fr, en, ar) et le thème (système, clair, sombre). Ils sont mémorisés avec `shared_preferences` et choisis dans l'écran Paramètres.
 
 ## Savoir qui est connecté
 
