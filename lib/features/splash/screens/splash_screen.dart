@@ -3,6 +3,7 @@ import 'package:lottie/lottie.dart';
 
 import '../../../core/routes/app_routes.dart';
 import '../../onboarding/data/onboarding_storage.dart';
+import '../../../core/l10n/app_localizations.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -57,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Apprends · Partage · Gagne',
+              context.tr('Apprends · Partage · Gagne'),
               style: theme.textTheme.bodyMedium,
             ),
           ],

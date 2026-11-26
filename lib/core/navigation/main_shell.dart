@@ -5,6 +5,7 @@ import 'app_drawer.dart';
 import 'app_router.dart';
 import 'shell_keys.dart';
 import 'tab_roots.dart';
+import '../l10n/app_localizations.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -92,26 +93,26 @@ class _MainShellState extends State<MainShell> {
           unselectedItemColor: theme.colorScheme.onSurface.withValues(
             alpha: 0.55,
           ),
-          items: const [
+          items: [
             BottomNavigationBarItem(
-              icon: Icon(Icons.home_outlined),
-              activeIcon: Icon(Icons.home),
-              label: 'Accueil',
+              icon: const Icon(Icons.home_outlined),
+              activeIcon: const Icon(Icons.home),
+              label: context.tr('Accueil'),
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.search),
-              activeIcon: Icon(Icons.search),
-              label: 'Explorer',
+              icon: const Icon(Icons.search),
+              activeIcon: const Icon(Icons.search),
+              label: context.tr('Explorer'),
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.event_note_outlined),
-              activeIcon: Icon(Icons.event_note),
-              label: 'Mes séances',
+              icon: const Icon(Icons.event_note_outlined),
+              activeIcon: const Icon(Icons.event_note),
+              label: context.tr('Mes séances'),
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline),
-              activeIcon: Icon(Icons.person),
-              label: 'Profil',
+              icon: const Icon(Icons.person_outline),
+              activeIcon: const Icon(Icons.person),
+              label: context.tr('Profil'),
             ),
           ],
         ),

@@ -1,0 +1,126 @@
+// Format : 'Texte en français': ['English', 'العربية'],
+const Map<String, List<String>> kStringsCommon = {
+  // Splash et onboarding
+  'Apprends · Partage · Gagne': ['Learn · Share · Earn', 'تعلّم · شارك · اكسب'],
+  'Apprends': ['Learn', 'تعلّم'],
+  'Partage': ['Share', 'شارك'],
+  'Gagne': ['Earn', 'اكسب'],
+  'Trouve un étudiant qui maîtrise ce que tu veux apprendre et réserve une séance.':
+      [
+        'Find a student who masters what you want to learn and book a session.',
+        'اعثر على طالب يتقن ما تريد تعلّمه واحجز جلسة.',
+      ],
+  'Propose des séances dans ce que tu maîtrises et aide les autres étudiants.':
+      [
+        'Offer sessions in what you master and help other students.',
+        'اعرض جلسات في ما تتقنه وساعد الطلاب الآخرين.',
+      ],
+  'Gagne des crédits en aidant, puis utilise-les pour te faire aider à ton tour.':
+      [
+        'Earn credits by helping, then use them to get help in turn.',
+        'اكسب رصيدًا بمساعدة الآخرين ثم استخدمه لتحصل على المساعدة بدورك.',
+      ],
+  'Passer': ['Skip', 'تخطّي'],
+  'Suivant': ['Next', 'التالي'],
+  'Commencer': ['Get started', 'ابدأ'],
+
+  // Connexion et inscription
+  'Apprends, partage, gagne.': ['Learn, share, earn.', 'تعلّم، شارك، اكسب.'],
+  'Email': ['Email', 'البريد الإلكتروني'],
+  'Mot de passe': ['Password', 'كلمة المرور'],
+  'Se connecter': ['Log in', 'تسجيل الدخول'],
+  'Continuer avec Google': ['Continue with Google', 'المتابعة باستخدام Google'],
+  'Pas encore de compte ?': ['No account yet?', 'ليس لديك حساب؟'],
+  "S'inscrire": ['Sign up', 'إنشاء حساب'],
+  'Inscription': ['Sign up', 'إنشاء حساب'],
+  'Nom complet': ['Full name', 'الاسم الكامل'],
+  'Confirmer le mot de passe': ['Confirm password', 'تأكيد كلمة المرور'],
+  'Je veux être': ['I want to be', 'أريد أن أكون'],
+  'Élève': ['Student', 'طالب'],
+  'Tuteur': ['Tutor', 'مدرّس'],
+  'Les deux': ['Both', 'كلاهما'],
+  'Élève et tuteur': ['Student and tutor', 'طالب ومدرّس'],
+
+  // Validations
+  'Champ obligatoire': ['Required field', 'حقل إلزامي'],
+  'Email invalide': ['Invalid email', 'بريد إلكتروني غير صالح'],
+  '6 caractères minimum': ['6 characters minimum', '6 أحرف على الأقل'],
+  'Les mots de passe ne correspondent pas': [
+    'Passwords do not match',
+    'كلمتا المرور غير متطابقتين',
+  ],
+
+  // Erreurs d'authentification
+  'Email ou mot de passe incorrect.': [
+    'Incorrect email or password.',
+    'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+  ],
+  'Cette adresse email est déjà utilisée.': [
+    'This email address is already in use.',
+    'هذا البريد الإلكتروني مستخدم بالفعل.',
+  ],
+  'Mot de passe trop faible (6 caractères minimum).': [
+    'Password too weak (6 characters minimum).',
+    'كلمة المرور ضعيفة (6 أحرف على الأقل).',
+  ],
+  "L'adresse email n'est pas valide.": [
+    'The email address is not valid.',
+    'عنوان البريد الإلكتروني غير صالح.',
+  ],
+  'Problème de connexion internet. Réessaie.': [
+    'Internet connection problem. Try again.',
+    'مشكلة في الاتصال بالإنترنت. حاول مرة أخرى.',
+  ],
+  'Connexion annulée.': ['Sign-in cancelled.', 'تم إلغاء تسجيل الدخول.'],
+  'Une erreur est survenue. Réessaie.': [
+    'Something went wrong. Try again.',
+    'حدث خطأ ما. حاول مرة أخرى.',
+  ],
+
+  // Navigation et menu
+  'Accueil': ['Home', 'الرئيسية'],
+  'Explorer': ['Explore', 'استكشاف'],
+  'Mes séances': ['My sessions', 'جلساتي'],
+  'Profil': ['Profile', 'الملف الشخصي'],
+  'Portefeuille': ['Wallet', 'المحفظة'],
+  'Quiz du jour': ['Daily quiz', 'اختبار اليوم'],
+  'Mes offres': ['My offers', 'عروضي'],
+  'Paramètres': ['Settings', 'الإعدادات'],
+  'À propos': ['About', 'حول التطبيق'],
+  'Se déconnecter': ['Log out', 'تسجيل الخروج'],
+  '{n} crédits': ['{n} credits', '{n} رصيد'],
+
+  // Profil
+  'Rôle : {role}': ['Role: {role}', 'الدور: {role}'],
+  'Crédits : {n}': ['Credits: {n}', 'الرصيد: {n}'],
+  'Modifier le profil': ['Edit profile', 'تعديل الملف الشخصي'],
+  'Bio': ['Bio', 'نبذة'],
+  'Compétences': ['Skills', 'المهارات'],
+  'Aucune bio pour le moment.': ['No bio yet.', 'لا توجد نبذة حتى الآن.'],
+  'Aucune compétence ajoutée.': [
+    'No skills added yet.',
+    'لم تتم إضافة مهارات بعد.',
+  ],
+  'Compétences (séparées par des virgules)': [
+    'Skills (comma separated)',
+    'المهارات (مفصولة بفواصل)',
+  ],
+  'Enregistrer': ['Save', 'حفظ'],
+  'Profil mis à jour': ['Profile updated', 'تم تحديث الملف الشخصي'],
+
+  // Paramètres et à propos
+  'Langue': ['Language', 'اللغة'],
+  'Thème': ['Theme', 'المظهر'],
+  'Système': ['System', 'النظام'],
+  'Clair': ['Light', 'فاتح'],
+  'Sombre': ['Dark', 'داكن'],
+  'Compte': ['Account', 'الحساب'],
+  'Version': ['Version', 'الإصدار'],
+  'Équipe': ['Team', 'الفريق'],
+  'Technologies': ['Technologies', 'التقنيات'],
+  "Application d'entraide entre étudiants : propose des séances dans ce que tu maîtrises et réserve celles des autres avec des crédits.":
+      [
+        'A peer-help app for students: offer sessions in what you master and book others\' sessions with credits.',
+        'تطبيق للتعاون بين الطلاب: اعرض جلسات في ما تتقنه واحجز جلسات الآخرين باستخدام الرصيد.',
+      ],
+};

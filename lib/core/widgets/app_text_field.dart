@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
+
 class AppTextField extends StatefulWidget {
   final TextEditingController? controller;
   final String label;
@@ -44,7 +46,12 @@ class _AppTextFieldState extends State<AppTextField> {
       textInputAction: widget.textInputAction,
       maxLines: widget.isPassword ? 1 : widget.maxLines,
       maxLength: widget.maxLength,
-      validator: widget.validator,
+      validator: widget.validator == null
+          ? null
+          : (v) {
+              final message = widget.validator!(v);
+              return message == null ? null : context.tr(message);
+            },
       onChanged: widget.onChanged,
       decoration: InputDecoration(
         labelText: widget.label,

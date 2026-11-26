@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../features/auth/providers/auth_provider.dart';
 import '../routes/app_routes.dart';
+import '../l10n/app_localizations.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -59,7 +60,9 @@ class AppDrawer extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          '${user?.credits ?? 0} crédits',
+                          context.tr('{n} crédits', {
+                            'n': '${user?.credits ?? 0}',
+                          }),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.primary,
                             fontWeight: FontWeight.w600,
@@ -74,34 +77,34 @@ class AppDrawer extends StatelessWidget {
             const Divider(height: 1),
             ListTile(
               leading: const Icon(Icons.account_balance_wallet_outlined),
-              title: const Text('Portefeuille'),
+              title: Text(context.tr('Portefeuille')),
               onTap: () => _open(context, AppRoutes.wallet),
             ),
             ListTile(
               leading: const Icon(Icons.quiz_outlined),
-              title: const Text('Quiz du jour'),
+              title: Text(context.tr('Quiz du jour')),
               onTap: () => _open(context, AppRoutes.quiz),
             ),
             ListTile(
               leading: const Icon(Icons.local_offer_outlined),
-              title: const Text('Mes offres'),
+              title: Text(context.tr('Mes offres')),
               onTap: () => _open(context, AppRoutes.myOffers),
             ),
             ListTile(
               leading: const Icon(Icons.settings_outlined),
-              title: const Text('Paramètres'),
+              title: Text(context.tr('Paramètres')),
               onTap: () => _open(context, AppRoutes.settings),
             ),
             ListTile(
               leading: const Icon(Icons.info_outline),
-              title: const Text('À propos'),
+              title: Text(context.tr('À propos')),
               onTap: () => _open(context, AppRoutes.about),
             ),
             const Spacer(),
             const Divider(height: 1),
             ListTile(
               leading: const Icon(Icons.logout),
-              title: const Text('Se déconnecter'),
+              title: Text(context.tr('Se déconnecter')),
               onTap: () {
                 Navigator.of(context).pop();
                 auth.signOut();

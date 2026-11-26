@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../features/profile/screens/edit_profile_screen.dart';
+import '../../features/settings/screens/about_screen.dart';
+import '../../features/settings/screens/settings_screen.dart';
 import '../routes/app_routes.dart';
 import 'placeholder_screen.dart';
 
@@ -76,20 +79,11 @@ abstract final class AppRouter {
           info: 'Écran de Mariem (tâche 9).',
         );
       case AppRoutes.settings:
-        return const PlaceholderScreen(
-          title: 'Paramètres',
-          info: 'Écran de Mariem (tâche 7).',
-        );
+        return const SettingsScreen();
       case AppRoutes.profileEdit:
-        return const PlaceholderScreen(
-          title: 'Modifier le profil',
-          info: 'Écran de Mariem (tâche 7).',
-        );
+        return const EditProfileScreen();
       case AppRoutes.about:
-        return const PlaceholderScreen(
-          title: 'À propos',
-          info: 'Écran de Mariem (tâche 7).',
-        );
+        return const AboutScreen();
       case AppRoutes.aiAssistant:
         return const PlaceholderScreen(
           title: 'Assistant IA',

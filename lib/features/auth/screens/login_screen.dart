@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/widgets.dart';
@@ -32,7 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (failure == null || failure == AuthFailure.cancelled) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(authFailureText(failure)),
+        content: Text(context.tr(authFailureText(failure))),
         backgroundColor: Theme.of(context).colorScheme.error,
       ),
     );
@@ -78,14 +79,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Apprends, partage, gagne.',
+                    context.tr('Apprends, partage, gagne.'),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 32),
                   AppTextField(
                     controller: _emailCtrl,
-                    label: 'Email',
+                    label: context.tr('Email'),
                     prefixIcon: Icons.mail_outline,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
@@ -94,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 14),
                   AppTextField(
                     controller: _passwordCtrl,
-                    label: 'Mot de passe',
+                    label: context.tr('Mot de passe'),
                     isPassword: true,
                     prefixIcon: Icons.lock_outline,
                     textInputAction: TextInputAction.done,
@@ -102,13 +103,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 24),
                   AppButton(
-                    label: 'Se connecter',
+                    label: context.tr('Se connecter'),
                     isLoading: auth.isBusy,
                     onPressed: _submit,
                   ),
                   const SizedBox(height: 12),
                   AppButton(
-                    label: 'Continuer avec Google',
+                    label: context.tr('Continuer avec Google'),
                     outlined: true,
                     icon: Icons.login,
                     onPressed: auth.isBusy ? null : _google,
@@ -117,11 +118,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('Pas encore de compte ?'),
+                      Text(context.tr('Pas encore de compte ?')),
                       TextButton(
                         onPressed: () =>
                             Navigator.pushNamed(context, AppRoutes.register),
-                        child: const Text("S'inscrire"),
+                        child: Text(context.tr("S'inscrire")),
                       ),
                     ],
                   ),
