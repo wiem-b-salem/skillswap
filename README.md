@@ -12,7 +12,7 @@ Projet d'équipe de 3 : **Mariem**, **Eya**, **Wiem**. Durée : 4 semaines (3 no
 | Thème clair/sombre et composants partagés | Mariem | Terminée |
 | Authentification : email, Google, crédits de bienvenue | Mariem | Terminée |
 | Splash (Lottie) et Onboarding | Mariem | Terminée |
-| Navigation (BottomNavigationBar, Drawer) | Mariem | À faire |
+| Navigation (BottomNavigationBar, Drawer) | Mariem | Terminée |
 | Langues FR/EN/AR et RTL, thème conservé | Mariem | À faire |
 | Profil et Paramètres | Mariem | À faire |
 | NotificationService | Mariem | À faire |
@@ -100,6 +100,26 @@ Pour revoir l'Onboarding pendant les tests : effacer les données de l'applicati
 ## Animations Lottie
 
 Les animations sont dans `assets/lottie/` (dossier déjà déclaré dans `pubspec.yaml`). Pour en ajouter une (par exemple celle de l'écran de confirmation), déposer le fichier `.json` dans ce dossier et l'utiliser avec `Lottie.asset('assets/lottie/<nom>.json', repeat: false)`. Après avoir récupéré la dernière version de `develop`, lancer `flutter pub get`.
+
+## Navigation : comment brancher son écran
+
+Après la connexion, `AuthGate` affiche `MainShell` (`lib/core/navigation/main_shell.dart`) : une barre du bas à 4 onglets (Accueil, Explorer, Mes séances, Profil), **une pile de navigation par onglet**, et un menu latéral (Drawer).
+
+**1. Écran qui s'ouvre depuis un autre écran** (profil du tuteur, détail d'une offre, réservation, paiement...) : ouvrir `lib/core/navigation/app_router.dart` et remplacer le `PlaceholderScreen` de **votre** route par votre écran. L'argument de la route est dans la variable `args`.
+
+**2. Écran racine d'un onglet** : ouvrir `lib/core/navigation/tab_roots.dart` et remplacer l'écran provisoire de votre onglet (Eya : `home()` et `explore()` ; Wiem : `sessions()`).
+
+**3. Menu latéral** : dans l'`AppBar` d'un écran d'onglet, ajouter `leading: const AppMenuButton()`.
+
+**4. Ouvrir un écran** :
+
+```dart
+Navigator.of(context).pushNamed(AppRoutes.offerDetail, arguments: offer.id);
+```
+
+Depuis un onglet, la page s'ouvre dans la pile de l'onglet (la barre du bas reste visible). Les pages ouvertes depuis le menu latéral s'ouvrent en plein écran.
+
+Ne modifier que les lignes qui portent son prénom dans ces deux fichiers, pour éviter les conflits. Les noms de routes sont dans `AppRoutes`.
 
 ## Savoir qui est connecté
 
