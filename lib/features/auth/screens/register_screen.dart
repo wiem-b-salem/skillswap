@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/models/model_constants.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/widgets.dart';
@@ -49,7 +50,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (failure != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(authFailureText(failure)),
+          content: Text(context.tr(authFailureText(failure))),
           backgroundColor: Theme.of(context).colorScheme.error,
         ),
       );
@@ -69,7 +70,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final auth = context.watch<AuthProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Inscription')),
+      appBar: AppBar(title: Text(context.tr('Inscription'))),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -80,7 +81,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               children: [
                 AppTextField(
                   controller: _nameCtrl,
-                  label: 'Nom complet',
+                  label: context.tr('Nom complet'),
                   prefixIcon: Icons.person_outline,
                   textInputAction: TextInputAction.next,
                   validator: Validators.required,
@@ -88,7 +89,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 14),
                 AppTextField(
                   controller: _emailCtrl,
-                  label: 'Email',
+                  label: context.tr('Email'),
                   prefixIcon: Icons.mail_outline,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
@@ -97,7 +98,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 14),
                 AppTextField(
                   controller: _passwordCtrl,
-                  label: 'Mot de passe',
+                  label: context.tr('Mot de passe'),
                   isPassword: true,
                   prefixIcon: Icons.lock_outline,
                   textInputAction: TextInputAction.next,
@@ -106,7 +107,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 14),
                 AppTextField(
                   controller: _confirmCtrl,
-                  label: 'Confirmer le mot de passe',
+                  label: context.tr('Confirmer le mot de passe'),
                   isPassword: true,
                   prefixIcon: Icons.lock_outline,
                   textInputAction: TextInputAction.done,
@@ -114,21 +115,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Je veux être',
+                  context.tr('Je veux être'),
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   children: [
-                    _roleChip(UserRole.student, 'Élève'),
-                    _roleChip(UserRole.tutor, 'Tuteur'),
-                    _roleChip(UserRole.both, 'Les deux'),
+                    _roleChip(UserRole.student, context.tr('Élève')),
+                    _roleChip(UserRole.tutor, context.tr('Tuteur')),
+                    _roleChip(UserRole.both, context.tr('Les deux')),
                   ],
                 ),
                 const SizedBox(height: 28),
                 AppButton(
-                  label: "S'inscrire",
+                  label: context.tr("S'inscrire"),
                   isLoading: auth.isBusy,
                   onPressed: _submit,
                 ),

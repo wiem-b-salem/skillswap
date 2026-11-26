@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/widgets/widgets.dart';
 import '../data/onboarding_storage.dart';
+import '../../../core/l10n/app_localizations.dart';
 
 class _OnboardingPage {
   final IconData icon;
@@ -92,7 +93,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ? null
                     : TextButton(
                         onPressed: _finish,
-                        child: const Text('Passer'),
+                        child: Text(context.tr('Passer')),
                       ),
               ),
             ),
@@ -121,14 +122,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                         const SizedBox(height: 32),
                         Text(
-                          page.title,
+                          context.tr(page.title),
                           style: theme.textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          page.text,
+                          context.tr(page.text),
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyLarge,
                         ),
