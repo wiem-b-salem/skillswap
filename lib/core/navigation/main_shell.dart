@@ -1,0 +1,121 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'app_drawer.dart';
+import 'app_router.dart';
+import 'shell_keys.dart';
+import 'tab_roots.dart';
+
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int _index = 0;
+
+  final List<GlobalKey<NavigatorState>> _navKeys = List.generate(
+    4,
+    (_) => GlobalKey<NavigatorState>(),
+  );
+
+  static final List<Widget Function()> _roots = [
+    TabRoots.home,
+    TabRoots.explore,
+    TabRoots.sessions,
+    TabRoots.profile,
+  ];
+
+  void _onTap(int i) {
+    if (i == _index) {
+      _navKeys[i].currentState?.popUntil((route) => route.isFirst);
+    } else {
+      setState(() => _index = i);
+    }
+  }
+
+  void _onBack() {
+    final scaffold = shellScaffoldKey.currentState;
+    if (scaffold != null && scaffold.isDrawerOpen) {
+      scaffold.closeDrawer();
+      return;
+    }
+    final nav = _navKeys[_index].currentState;
+    if (nav != null && nav.canPop()) {
+      nav.pop();
+    } else if (_index != 0) {
+      setState(() => _index = 0);
+    } else {
+      SystemNavigator.pop();
+    }
+  }
+
+  Route<dynamic> _routeFor(int tab, RouteSettings settings) {
+    if (settings.name == Navigator.defaultRouteName) {
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => _roots[tab](),
+      );
+    }
+    return AppRouter.onGenerateRoute(settings);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _onBack();
+      },
+      child: Scaffold(
+        key: shellScaffoldKey,
+        drawer: const AppDrawer(),
+        body: IndexedStack(
+          index: _index,
+          children: List.generate(
+            4,
+            (i) => Navigator(
+              key: _navKeys[i],
+              onGenerateRoute: (settings) => _routeFor(i, settings),
+            ),
+          ),
+        ),
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: _index,
+          onTap: _onTap,
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: theme.colorScheme.primary,
+          unselectedItemColor: theme.colorScheme.onSurface.withValues(
+            alpha: 0.55,
+          ),
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_outlined),
+              activeIcon: Icon(Icons.home),
+              label: 'Accueil',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.search),
+              activeIcon: Icon(Icons.search),
+              label: 'Explorer',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.event_note_outlined),
+              activeIcon: Icon(Icons.event_note),
+              label: 'Mes séances',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_outline),
+              activeIcon: Icon(Icons.person),
+              label: 'Profil',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

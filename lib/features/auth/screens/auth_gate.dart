@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/navigation/main_shell.dart';
 import '../../../core/widgets/widgets.dart';
 import '../providers/auth_provider.dart';
-import 'home_placeholder_screen.dart';
 import 'login_screen.dart';
 
 class AuthGate extends StatelessWidget {
@@ -19,7 +19,7 @@ class AuthGate extends StatelessWidget {
       case AuthStatus.unauthenticated:
         return const LoginScreen();
       case AuthStatus.authenticated:
-        return const HomePlaceholderScreen();
+        return const MainShell();
     }
   }
 }
