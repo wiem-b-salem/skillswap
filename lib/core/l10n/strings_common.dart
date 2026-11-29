@@ -145,4 +145,22 @@ const Map<String, List<String>> kStringsCommon = {
         'Put the app in the background: the notification arrives in 10 seconds.',
         'ضع التطبيق في الخلفية: سيصل الإشعار بعد 10 ثوانٍ.',
       ],
+
+  // Quiz
+  'Question {n} sur {total}': [
+    'Question {n} of {total}',
+    'السؤال {n} من {total}',
+  ],
+  'Terminer': ['Finish', 'إنهاء'],
+  'Score : {n} / {total}': ['Score: {n} / {total}', 'النتيجة: {n} / {total}'],
+  'Rejouer': ['Play again', 'إعادة اللعب'],
+  'Réessayer': ['Retry', 'إعادة المحاولة'],
+  'Impossible de charger le quiz. Vérifie ta connexion.': [
+    'Unable to load the quiz. Check your connection.',
+    'تعذّر تحميل الاختبار. تحقق من اتصالك.',
+  ],
+  'Les questions sont en anglais.': [
+    'Questions are in English.',
+    'الأسئلة باللغة الإنجليزية.',
+  ],
 };

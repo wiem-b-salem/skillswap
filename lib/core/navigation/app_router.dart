@@ -5,6 +5,7 @@ import '../../features/settings/screens/about_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
 import '../routes/app_routes.dart';
 import 'placeholder_screen.dart';
+import '../../features/quiz/screens/quiz_screen.dart';
 
 abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
@@ -74,10 +75,7 @@ abstract final class AppRouter {
 
       // ---------- Mariem ----------
       case AppRoutes.quiz:
-        return const PlaceholderScreen(
-          title: 'Quiz du jour',
-          info: 'Écran de Mariem (tâche 9).',
-        );
+        return const QuizScreen();
       case AppRoutes.settings:
         return const SettingsScreen();
       case AppRoutes.profileEdit:
