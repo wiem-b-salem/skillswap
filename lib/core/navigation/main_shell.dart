@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 
 import '../../features/auth/providers/auth_provider.dart';
 import '../../features/notifications/services/notification_service.dart';
+import '../../features/ads/widgets/ad_banner.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -89,15 +90,22 @@ class _MainShellState extends State<MainShell> {
       child: Scaffold(
         key: shellScaffoldKey,
         drawer: const AppDrawer(),
-        body: IndexedStack(
-          index: _index,
-          children: List.generate(
-            4,
-            (i) => Navigator(
-              key: _navKeys[i],
-              onGenerateRoute: (settings) => _routeFor(i, settings),
+        body: Column(
+          children: [
+            Expanded(
+              child: IndexedStack(
+                index: _index,
+                children: List.generate(
+                  4,
+                  (i) => Navigator(
+                    key: _navKeys[i],
+                    onGenerateRoute: (settings) => _routeFor(i, settings),
+                  ),
+                ),
+              ),
             ),
-          ),
+            if (_index == 0) const AdBanner(),
+          ],
         ),
         bottomNavigationBar: BottomNavigationBar(
           currentIndex: _index,

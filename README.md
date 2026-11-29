@@ -16,7 +16,7 @@ Projet d'équipe de 3 : **Mariem**, **Eya**, **Wiem**. Durée : 4 semaines (3 no
 | | Langues FR/EN/AR et RTL, thème conservé | Mariem | Terminée |
 | Profil et Paramètres | Mariem | Terminée |
 | NotificationService | Mariem | Terminée |
-| Quiz du jour et publicités | Mariem | À faire |
+| Quiz du jour et publicités | Mariem | Terminée |
 | Bonus : assistant IA Gemini | Mariem | À faire |
 | Catalogue, découverte, avis (offres, Explorer, profil tuteur, hors ligne) | Eya | À compléter |
 | Réservation, crédits, séances, notifications, paiement | Wiem | À compléter |
@@ -171,6 +171,16 @@ Un clic sur la notification ouvre la route indiquée, application ouverte, en ar
 Limite : une notification envoyée d'un téléphone à un autre quand l'application est fermée demande un serveur (Cloud Functions), non disponible avec le plan gratuit. Les notifications sont locales (déclenchées par une action ou programmées).
 
 Bouton de test : Menu, Paramètres, section « Notifications ».
+
+## Quiz du jour
+
+`QuizScreen` (`lib/features/quiz/`) charge 5 questions d'informatique depuis l'API REST **Open Trivia DB** (`http`), avec `FutureBuilder`, `ListView.builder`, un état de chargement et un écran d'erreur avec « Réessayer ». Les questions sont en anglais. L'API gratuite limite à environ une requête toutes les 5 secondes.
+
+## Publicités (identifiants de test Google)
+
+- **Bannière** : `AdBanner` (`lib/features/ads/widgets/ad_banner.dart`), affichée sur l'onglet Accueil par `MainShell`. Elle reste invisible tant qu'elle n'est pas chargée.
+- **Interstitielle** : `InterstitialAdService.instance.show()` (`lib/features/ads/services/interstitial_ad_service.dart`). Elle est déjà appelée à la fin du quiz. **Wiem** : appeler `InterstitialAdService.instance.show();` quand l'écran de confirmation de réservation s'affiche.
+- Les identifiants sont ceux de **test** fournis par Google : aucune vraie publicité n'est diffusée. À remplacer par de vrais identifiants AdMob avant toute publication.
 
 ## Savoir qui est connecté
 
