@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/routes/app_routes.dart';
 import '../providers/settings_provider.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../notifications/services/notification_service.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -66,6 +68,44 @@ class SettingsScreen extends StatelessWidget {
             leading: const Icon(Icons.info_outline),
             title: Text(context.tr('À propos')),
             onTap: () => Navigator.of(context).pushNamed(AppRoutes.about),
+          ),
+          const SizedBox(height: 28),
+          Text(context.tr('Notifications'), style: theme.textTheme.titleMedium),
+          const SizedBox(height: 12),
+          AppButton(
+            label: context.tr('Notification immédiate'),
+            outlined: true,
+            icon: Icons.notifications_active_outlined,
+            onPressed: () => NotificationService.instance.show(
+              id: 1,
+              title: context.tr('Test SkillSwap'),
+              body: context.tr('Ceci est une notification de test.'),
+              route: AppRoutes.sessionDetail,
+              argument: 'test',
+            ),
+          ),
+          const SizedBox(height: 12),
+          AppButton(
+            label: context.tr('Notification dans 10 secondes'),
+            outlined: true,
+            icon: Icons.schedule,
+            onPressed: () async {
+              final title = context.tr('Test SkillSwap');
+              final body = context.tr('Notification programmée reçue.');
+              final hint = context.tr(
+                "Mets l'application en arrière-plan : la notification arrive dans 10 secondes.",
+              );
+              final messenger = ScaffoldMessenger.of(context);
+              await NotificationService.instance.schedule(
+                id: 2,
+                title: title,
+                body: body,
+                when: DateTime.now().add(const Duration(seconds: 10)),
+                route: AppRoutes.sessionDetail,
+                argument: 'test',
+              );
+              messenger.showSnackBar(SnackBar(content: Text(hint)));
+            },
           ),
         ],
       ),
