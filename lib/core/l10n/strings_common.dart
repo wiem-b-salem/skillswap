@@ -123,4 +123,26 @@ const Map<String, List<String>> kStringsCommon = {
         'A peer-help app for students: offer sessions in what you master and book others\' sessions with credits.',
         'تطبيق للتعاون بين الطلاب: اعرض جلسات في ما تتقنه واحجز جلسات الآخرين باستخدام الرصيد.',
       ],
+
+  // Notifications
+  'Notifications': ['Notifications', 'الإشعارات'],
+  'Notification immédiate': ['Instant notification', 'إشعار فوري'],
+  'Notification dans 10 secondes': [
+    'Notification in 10 seconds',
+    'إشعار بعد 10 ثوانٍ',
+  ],
+  'Test SkillSwap': ['SkillSwap test', 'اختبار SkillSwap'],
+  'Ceci est une notification de test.': [
+    'This is a test notification.',
+    'هذا إشعار تجريبي.',
+  ],
+  'Notification programmée reçue.': [
+    'Scheduled notification received.',
+    'تم استلام الإشعار المجدول.',
+  ],
+  "Mets l'application en arrière-plan : la notification arrive dans 10 secondes.":
+      [
+        'Put the app in the background: the notification arrives in 10 seconds.',
+        'ضع التطبيق في الخلفية: سيصل الإشعار بعد 10 ثوانٍ.',
+      ],
 };

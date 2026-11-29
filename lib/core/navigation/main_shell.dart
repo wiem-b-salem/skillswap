@@ -7,6 +7,11 @@ import 'shell_keys.dart';
 import 'tab_roots.dart';
 import '../l10n/app_localizations.dart';
 
+import 'package:provider/provider.dart';
+
+import '../../features/auth/providers/auth_provider.dart';
+import '../../features/notifications/services/notification_service.dart';
+
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -16,6 +21,15 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final uid = context.read<AuthProvider>().user?.uid;
+      NotificationService.instance.onAppReady(uid);
+    });
+  }
 
   final List<GlobalKey<NavigatorState>> _navKeys = List.generate(
     4,

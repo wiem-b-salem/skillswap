@@ -13,6 +13,7 @@ import 'features/auth/screens/register_screen.dart';
 import 'features/onboarding/screens/onboarding_screen.dart';
 import 'features/settings/providers/settings_provider.dart';
 import 'features/splash/screens/splash_screen.dart';
+import 'core/navigation/navigator_key.dart';
 
 class SkillSwapApp extends StatelessWidget {
   const SkillSwapApp({super.key});
@@ -40,6 +41,7 @@ class SkillSwapApp extends StatelessWidget {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
+            navigatorKey: rootNavigatorKey,
             home: const SplashScreen(),
             routes: {
               AppRoutes.onboarding: (_) => const OnboardingScreen(),

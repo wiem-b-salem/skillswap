@@ -15,7 +15,7 @@ Projet d'équipe de 3 : **Mariem**, **Eya**, **Wiem**. Durée : 4 semaines (3 no
 | Navigation (BottomNavigationBar, Drawer) | Mariem | Terminée |
 | | Langues FR/EN/AR et RTL, thème conservé | Mariem | Terminée |
 | Profil et Paramètres | Mariem | Terminée |
-| NotificationService | Mariem | À faire |
+| NotificationService | Mariem | Terminée |
 | Quiz du jour et publicités | Mariem | À faire |
 | Bonus : assistant IA Gemini | Mariem | À faire |
 | Catalogue, découverte, avis (offres, Explorer, profil tuteur, hors ligne) | Eya | À compléter |
@@ -132,6 +132,45 @@ Ne modifier que les lignes qui portent son prénom dans ces deux fichiers, pour 
 ## Langue et thème
 
 `SettingsProvider` (`lib/features/settings/providers/`) garde la langue (fr, en, ar) et le thème (système, clair, sombre). Ils sont mémorisés avec `shared_preferences` et choisis dans l'écran Paramètres.
+
+
+## Notifications
+
+Le service est dans `lib/features/notifications/services/notification_service.dart` (accès : `NotificationService.instance`). Il est initialisé dans `main.dart`, et il demande l'autorisation, récupère le jeton Firebase Messaging et l'enregistre dans `users/{uid}.fcmToken` quand l'utilisatrice arrive dans l'application.
+
+**Afficher une notification tout de suite** (par exemple : demande de séance reçue, séance acceptée ou refusée) :
+
+```dart
+await NotificationService.instance.show(
+  id: booking.id.hashCode,
+  title: 'Nouvelle demande',
+  body: 'Une étudiante souhaite réserver une séance.',
+  route: AppRoutes.sessionDetail, // écran ouvert au clic
+  argument: booking.id,           // argument de la route
+);
+```
+
+**Programmer un rappel** (par exemple 1 heure avant la séance) :
+
+```dart
+await NotificationService.instance.schedule(
+  id: ('rappel_' + booking.id).hashCode,
+  title: 'Rappel',
+  body: 'Ta séance commence dans une heure.',
+  when: booking.date.subtract(const Duration(hours: 1)),
+  route: AppRoutes.sessionDetail,
+  argument: booking.id,
+);
+await NotificationService.instance.cancel(('rappel_' + booking.id).hashCode); // annuler
+```
+
+**Déclencher la notification d'un tuteur** : écouter dans Firestore les réservations `bookings` où `tutorId` est l'utilisatrice et le statut est `pending`, et appeler `show` pour chaque nouveau document (`docChanges` de type `added`) tant que l'application est ouverte.
+
+Un clic sur la notification ouvre la route indiquée, application ouverte, en arrière-plan ou fermée.Firebase Messaging est intégré (jeton enregistré dans `users/{uid}.fcmToken`, réception et affichage gérés dans le code) ; l'envoi d'un message depuis la console Firebase n'a pas encore été validé.
+
+Limite : une notification envoyée d'un téléphone à un autre quand l'application est fermée demande un serveur (Cloud Functions), non disponible avec le plan gratuit. Les notifications sont locales (déclenchées par une action ou programmées).
+
+Bouton de test : Menu, Paramètres, section « Notifications ».
 
 ## Savoir qui est connecté
 
