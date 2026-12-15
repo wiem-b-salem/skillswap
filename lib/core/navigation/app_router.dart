@@ -3,11 +3,15 @@ import 'package:flutter/material.dart';
 import '../../features/ai_assistant/screens/ai_assistant_screen.dart';
 import '../../features/bookings/screens/booking_loader_screen.dart';
 import '../../features/bookings/screens/payment_screen.dart';
+import '../../features/offers/screens/create_offer_screen.dart';
+import '../../features/offers/screens/my_offers_screen.dart';
+import '../../features/offers/screens/offer_detail_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/quiz/screens/quiz_screen.dart';
 import '../../features/settings/screens/about_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
 import '../models/booking_model.dart';
+import '../models/offer_model.dart';
 import '../routes/app_routes.dart';
 import 'placeholder_screen.dart';
 
@@ -30,14 +34,11 @@ abstract final class AppRouter {
           info: 'Argument tutorId : $args',
         );
       case AppRoutes.offerDetail:
-        return PlaceholderScreen(
-          title: "Détail d'une offre",
-          info: 'Argument offerId : $args',
-        );
+        return OfferDetailScreen(offerId: args as String);
       case AppRoutes.createOffer:
-        return const PlaceholderScreen(title: 'Créer une offre');
+        return CreateOfferScreen(offer: args as OfferModel?);
       case AppRoutes.myOffers:
-        return const PlaceholderScreen(title: 'Mes offres');
+        return const MyOffersScreen();
       case AppRoutes.review:
         return PlaceholderScreen(
           title: 'Avis',

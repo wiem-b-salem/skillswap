@@ -12,6 +12,7 @@ import 'features/auth/screens/auth_gate.dart';
 import 'features/auth/screens/login_screen.dart';
 import 'features/auth/screens/register_screen.dart';
 import 'features/bookings/providers/booking_provider.dart';
+import 'features/offers/providers/offer_provider.dart';
 import 'features/onboarding/screens/onboarding_screen.dart';
 import 'features/settings/providers/settings_provider.dart';
 import 'features/splash/screens/splash_screen.dart';
@@ -25,6 +26,7 @@ class SkillSwapApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => SettingsProvider()..load()),
+        ChangeNotifierProvider(create: (_) => OfferProvider()),
         ChangeNotifierProvider(create: (_) => BookingProvider()),
       ],
       child: Consumer<SettingsProvider>(
