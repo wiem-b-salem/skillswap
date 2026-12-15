@@ -7,6 +7,7 @@ import '../../../core/models/transaction_model.dart';
 
 class InsufficientCreditsException implements Exception {
   const InsufficientCreditsException();
+
   @override
   String toString() => 'Not enough credits';
 }
@@ -21,43 +22,67 @@ class FirestoreWalletRepository implements WalletRepository {
 
   @override
   Stream<int> watchBalance(String uid) {
-    return _db.collection('users').doc(uid).snapshots().map(
-          (doc) => (doc.data()?['credits'] as num?)?.toInt() ?? 0,
-        );
+    return _db
+        .collection('users')
+        .doc(uid)
+        .snapshots()
+        .map((doc) => (doc.data()?['credits'] as num?)?.toInt() ?? 0);
   }
 
+  // Le tri se fait dans l'application : aucun index Firestore à créer.
   @override
   Stream<List<TransactionModel>> watchTransactions(String uid) {
     return _db
         .collection('transactions')
         .where('userId', isEqualTo: uid)
-        .orderBy('createdAt', descending: true)
         .snapshots()
-        .map((s) => s.docs
-            .map((d) => TransactionModel.fromMap(d.data(), d.id))
-            .toList());
+        .map((s) {
+          final transactions = s.docs
+              .map((d) => TransactionModel.fromMap(d.data(), d.id))
+              .toList();
+          transactions.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+          return transactions;
+        });
   }
 }
 
-/// In-memory version for developing screens before Firebase is wired.
+/// Version en mémoire, utilisée par les tests.
 class MockWalletRepository implements WalletRepository {
-  MockWalletRepository({int initialBalance = 10}) : _balance = initialBalance;
+  MockWalletRepository({this.initialBalance = 10});
 
-  int _balance;
+  final int initialBalance;
+  final Map<String, int> _balances = {};
   final List<TransactionModel> _txs = [];
   final _changes = StreamController<void>.broadcast();
 
-  /// Used by MockBookingRepository.
-    void spend(String uid, int amount, String bookingId, String label) {
-    if (_balance < amount) throw const InsufficientCreditsException();
-    _balance -= amount;
+  int _balance(String uid) => _balances[uid] ?? initialBalance;
+
+  void spend(String uid, int amount, String bookingId, String label) {
+    if (_balance(uid) < amount) throw const InsufficientCreditsException();
+    add(
+      uid,
+      -amount,
+      type: TransactionType.spend,
+      bookingId: bookingId,
+      label: label,
+    );
+  }
+
+  void add(
+    String uid,
+    int amount, {
+    required String type,
+    required String bookingId,
+    required String label,
+  }) {
+    _balances[uid] = _balance(uid) + amount;
     _txs.insert(
       0,
       TransactionModel(
         id: 'tx${_txs.length + 1}',
         userId: uid,
-        type: TransactionType.spend,
-        amount: -amount,
+        type: type,
+        amount: amount,
         bookingId: bookingId,
         label: label,
         createdAt: DateTime.now(),
@@ -66,15 +91,18 @@ class MockWalletRepository implements WalletRepository {
     _changes.add(null);
   }
 
+  List<TransactionModel> _of(String uid) =>
+      _txs.where((t) => t.userId == uid).toList();
+
   @override
   Stream<int> watchBalance(String uid) async* {
-    yield _balance;
-    yield* _changes.stream.map((_) => _balance);
+    yield _balance(uid);
+    yield* _changes.stream.map((_) => _balance(uid));
   }
 
   @override
   Stream<List<TransactionModel>> watchTransactions(String uid) async* {
-    yield List.of(_txs);
-    yield* _changes.stream.map((_) => List.of(_txs));
+    yield _of(uid);
+    yield* _changes.stream.map((_) => _of(uid));
   }
 }

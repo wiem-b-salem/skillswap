@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../features/ai_assistant/screens/ai_assistant_screen.dart';
 import '../../features/bookings/screens/booking_loader_screen.dart';
+import '../../features/bookings/screens/confirmation_screen.dart';
 import '../../features/bookings/screens/payment_screen.dart';
+import '../../features/bookings/screens/session_detail_screen.dart';
 import '../../features/offers/screens/create_offer_screen.dart';
 import '../../features/offers/screens/my_offers_screen.dart';
 import '../../features/offers/screens/offer_detail_screen.dart';
@@ -51,15 +53,9 @@ abstract final class AppRouter {
       case AppRoutes.payment:
         return PaymentScreen(draft: args as BookingModel);
       case AppRoutes.confirmation:
-        return PlaceholderScreen(
-          title: 'Confirmation',
-          info: 'Argument bookingId : $args',
-        );
+        return ConfirmationScreen(bookingId: args as String);
       case AppRoutes.sessionDetail:
-        return PlaceholderScreen(
-          title: 'Détail séance',
-          info: 'Argument bookingId : $args',
-        );
+        return SessionDetailScreen(bookingId: args as String);
       case AppRoutes.wallet:
         return const PlaceholderScreen(title: 'Portefeuille');
 

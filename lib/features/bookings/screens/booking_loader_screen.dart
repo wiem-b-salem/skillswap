@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/models/offer_model.dart';
+import '../../../core/widgets/widgets.dart';
 import '../data/offer_lookup.dart';
 import 'booking_screen.dart';
 
@@ -40,18 +42,10 @@ class _BookingLoaderScreenState extends State<BookingLoaderScreen> {
         if (snapshot.hasError) {
           return Scaffold(
             appBar: AppBar(),
-            body: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('Impossible de charger l\'offre.'),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: _retry,
-                    child: const Text('Réessayer'),
-                  ),
-                ],
-              ),
+            body: ErrorView(
+              message: context.tr('Impossible de charger les offres.'),
+              retryLabel: context.tr('Réessayer'),
+              onRetry: _retry,
             ),
           );
         }
@@ -59,7 +53,10 @@ class _BookingLoaderScreenState extends State<BookingLoaderScreen> {
         if (offer == null) {
           return Scaffold(
             appBar: AppBar(),
-            body: const Center(child: Text('Offre introuvable.')),
+            body: EmptyState(
+              icon: Icons.search_off,
+              title: context.tr('Offre introuvable'),
+            ),
           );
         }
         return BookingScreen(offer: offer);

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/models/booking_model.dart';
 import '../../../core/models/offer_model.dart';
 import '../../../core/routes/app_routes.dart';
+import '../../../core/utils/date_format.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../data/booking_slots.dart';
+import '../providers/booking_provider.dart';
 
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key, required this.offer});
@@ -48,6 +50,7 @@ class _BookingScreenState extends State<BookingScreen> {
       createdAt: DateTime.now(),
     );
 
+    context.read<BookingProvider>().clearError();
     Navigator.pushNamed(context, AppRoutes.payment, arguments: draft);
   }
 
@@ -59,7 +62,7 @@ class _BookingScreenState extends State<BookingScreen> {
     final canContinue = _date != null && _slot != null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Réserver une séance')),
+      appBar: AppBar(title: Text(context.tr('Réserver une séance'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -67,10 +70,10 @@ class _BookingScreenState extends State<BookingScreen> {
           const SizedBox(height: 4),
           Text('${offer.tutorName} · ${offer.durationMin} min'),
           const SizedBox(height: 24),
-          Text('Choisis une date', style: theme.textTheme.titleMedium),
+          Text(context.tr('Choisis une date'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (dates.isEmpty)
-            const Text('Aucune date disponible pour cette offre.')
+            Text(context.tr('Aucune date disponible pour cette offre.'))
           else
             Wrap(
               spacing: 8,
@@ -78,14 +81,14 @@ class _BookingScreenState extends State<BookingScreen> {
               children: [
                 for (final d in dates)
                   ChoiceChip(
-                    label: Text(DateFormat('EEE d MMM').format(d)),
+                    label: Text(formatDay(context, d)),
                     selected: _date == d,
                     onSelected: (_) => setState(() => _date = d),
                   ),
               ],
             ),
           const SizedBox(height: 24),
-          Text('Choisis un créneau', style: theme.textTheme.titleMedium),
+          Text(context.tr('Choisis un créneau'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -95,24 +98,23 @@ class _BookingScreenState extends State<BookingScreen> {
             ],
           ),
           const SizedBox(height: 24),
-          Text('Message au tuteur (facultatif)',
+          Text(context.tr('Message au tuteur (facultatif)'),
               style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           TextField(
             controller: _messageController,
             maxLines: 3,
             maxLength: 200,
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              hintText: 'Explique ce dont tu as besoin',
+            decoration: InputDecoration(
+              hintText: context.tr('Explique ce dont tu as besoin'),
             ),
           ),
           const SizedBox(height: 16),
-          Text('Total : ${offer.price} crédits',
+          Text(context.tr('Total : {n} crédits', {'n': '${offer.price}'}),
               style: theme.textTheme.titleMedium),
           const SizedBox(height: 16),
           AppButton(
-            label: 'Continuer',
+            label: context.tr('Continuer'),
             onPressed: canContinue ? _continue : null,
           ),
         ],
