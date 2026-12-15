@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../features/ai_assistant/screens/ai_assistant_screen.dart';
+import '../../features/bookings/screens/booking_loader_screen.dart';
+import '../../features/bookings/screens/payment_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
+import '../../features/quiz/screens/quiz_screen.dart';
 import '../../features/settings/screens/about_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
+import '../models/booking_model.dart';
 import '../routes/app_routes.dart';
 import 'placeholder_screen.dart';
-import '../../features/quiz/screens/quiz_screen.dart';
-import '../../features/ai_assistant/screens/ai_assistant_screen.dart';
 
 abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
@@ -20,59 +23,44 @@ abstract final class AppRouter {
     final args = settings.arguments;
 
     switch (settings.name) {
-      // ---------- Eya ----------
+      // ---------- Offres et avis ----------
       case AppRoutes.tutorProfile:
         return PlaceholderScreen(
           title: 'Profil du tuteur',
-          info: "Écran d'Eya. Argument tutorId : $args",
+          info: 'Argument tutorId : $args',
         );
       case AppRoutes.offerDetail:
         return PlaceholderScreen(
           title: "Détail d'une offre",
-          info: "Écran d'Eya. Argument offerId : $args",
+          info: 'Argument offerId : $args',
         );
       case AppRoutes.createOffer:
-        return const PlaceholderScreen(
-          title: 'Créer une offre',
-          info: "Écran d'Eya.",
-        );
+        return const PlaceholderScreen(title: 'Créer une offre');
       case AppRoutes.myOffers:
-        return const PlaceholderScreen(
-          title: 'Mes offres',
-          info: "Écran d'Eya.",
-        );
+        return const PlaceholderScreen(title: 'Mes offres');
       case AppRoutes.review:
         return PlaceholderScreen(
           title: 'Avis',
-          info: "Écran d'Eya. Argument bookingId : $args",
+          info: 'Argument bookingId : $args',
         );
 
-      // ---------- Wiem ----------
+      // ---------- Réservations et crédits ----------
       case AppRoutes.booking:
-        return PlaceholderScreen(
-          title: 'Réservation',
-          info: 'Écran de Wiem. Argument offerId : $args',
-        );
+        return BookingLoaderScreen(offerId: args as String);
       case AppRoutes.payment:
-        return PlaceholderScreen(
-          title: 'Paiement',
-          info: 'Écran de Wiem. Argument : $args',
-        );
+        return PaymentScreen(draft: args as BookingModel);
       case AppRoutes.confirmation:
         return PlaceholderScreen(
           title: 'Confirmation',
-          info: 'Écran de Wiem. Argument bookingId : $args',
+          info: 'Argument bookingId : $args',
         );
       case AppRoutes.sessionDetail:
         return PlaceholderScreen(
           title: 'Détail séance',
-          info: 'Écran de Wiem. Argument bookingId : $args',
+          info: 'Argument bookingId : $args',
         );
       case AppRoutes.wallet:
-        return const PlaceholderScreen(
-          title: 'Portefeuille',
-          info: 'Écran de Wiem.',
-        );
+        return const PlaceholderScreen(title: 'Portefeuille');
 
       // ---------- Mariem ----------
       case AppRoutes.quiz:
