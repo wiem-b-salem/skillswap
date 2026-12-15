@@ -91,6 +91,11 @@ class AppDrawer extends StatelessWidget {
               onTap: () => _open(context, AppRoutes.myOffers),
             ),
             ListTile(
+              leading: const Icon(Icons.auto_awesome_outlined),
+              title: Text(context.tr('Assistant IA')),
+              onTap: () => _open(context, AppRoutes.aiAssistant),
+            ),
+            ListTile(
               leading: const Icon(Icons.settings_outlined),
               title: Text(context.tr('Paramètres')),
               onTap: () => _open(context, AppRoutes.settings),
