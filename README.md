@@ -17,7 +17,7 @@ Projet d'équipe de 3 : **Mariem**, **Eya**, **Wiem**. Durée : 4 semaines (3 no
 | Profil et Paramètres | Mariem | Terminée |
 | NotificationService | Mariem | Terminée |
 | Quiz du jour et publicités | Mariem | Terminée |
-| Bonus : assistant IA Gemini | Mariem | À faire |
+| Bonus : assistant IA Gemini | Mariem | Terminée |
 | Catalogue, découverte, avis (offres, Explorer, profil tuteur, hors ligne) | Eya | À compléter |
 | Réservation, crédits, séances, notifications, paiement | Wiem | À compléter |
 
@@ -204,3 +204,15 @@ Dans `lib/app.dart`, ajouter une ligne dans la liste `providers` du `MultiProvid
 - Firestore est en « mode test » (règles ouvertes) : elles expirent après 30 jours. Les vraies règles de sécurité seront ajoutées avant la fin du projet.
 - Une identification AdMob **de test** est utilisée : aucune publicité réelle.
 - Les clés secrètes (Gemini, Stripe) ne doivent jamais être poussées sur GitHub.
+
+## Assistant IA (Gemini)
+
+`AiAssistantScreen` (`lib/features/ai_assistant/`) : l'étudiante décrit son problème, l'application envoie la description et la liste des offres actives à l'API Gemini (REST, package `http`), qui répond dans la langue de l'application et suggère des offres. Les identifiants d'offres renvoyés sont vérifiés par rapport aux vraies offres.
+
+**La clé API n'est jamais dans le dépôt.** Pour lancer l'application avec l'assistant :
+
+1. Créer une clé gratuite sur aistudio.google.com/apikey.
+2. Créer un fichier `secrets.json` à la racine (ignoré par Git) : `{ "GEMINI_API_KEY": "votre_clé" }`.
+3. Lancer : `flutter run -d <appareil> --dart-define-from-file=secrets.json`.
+
+Sans clé, l'écran affiche un message clair (aucun plantage). La clé est embarquée dans l'application compilée : acceptable pour un projet scolaire, à remplacer par un appel via un serveur pour une vraie publication.
