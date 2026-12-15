@@ -6,6 +6,7 @@ import '../../features/settings/screens/settings_screen.dart';
 import '../routes/app_routes.dart';
 import 'placeholder_screen.dart';
 import '../../features/quiz/screens/quiz_screen.dart';
+import '../../features/ai_assistant/screens/ai_assistant_screen.dart';
 
 abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
@@ -83,10 +84,7 @@ abstract final class AppRouter {
       case AppRoutes.about:
         return const AboutScreen();
       case AppRoutes.aiAssistant:
-        return const PlaceholderScreen(
-          title: 'Assistant IA',
-          info: 'Écran de Mariem (tâche 10).',
-        );
+        return const AiAssistantScreen();
 
       default:
         return PlaceholderScreen(

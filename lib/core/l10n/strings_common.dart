@@ -163,4 +163,39 @@ const Map<String, List<String>> kStringsCommon = {
     'Questions are in English.',
     'الأسئلة باللغة الإنجليزية.',
   ],
+
+  // Assistant IA
+  'Assistant IA': ['AI assistant', 'المساعد الذكي'],
+  'Décris ton problème': ['Describe your problem', 'صف مشكلتك'],
+  'Exemple : je ne comprends pas les listes en Flutter': [
+    'Example: I don\'t understand lists in Flutter',
+    'مثال: لا أفهم القوائم في Flutter',
+  ],
+  "Demander à l'assistant": ['Ask the assistant', 'اسأل المساعد'],
+  'Offres suggérées': ['Suggested offers', 'العروض المقترحة'],
+  'Aucune offre ne correspond pour le moment.': [
+    'No offer matches for now.',
+    'لا يوجد عرض مناسب حاليًا.',
+  ],
+  '{category} · {tutor} · {price} crédits': [
+    '{category} · {tutor} · {price} credits',
+    '{category} · {tutor} · {price} رصيد',
+  ],
+  "La clé Gemini est absente : lance l'application avec --dart-define-from-file=secrets.json.":
+      [
+        'The Gemini key is missing: run the app with --dart-define-from-file=secrets.json.',
+        'مفتاح Gemini غير موجود: شغّل التطبيق مع --dart-define-from-file=secrets.json.',
+      ],
+  'Trop de demandes : réessaie dans une minute.': [
+    'Too many requests: try again in a minute.',
+    'طلبات كثيرة: حاول مرة أخرى بعد دقيقة.',
+  ],
+  'Clé Gemini invalide ou service indisponible dans ton pays.': [
+    'Invalid Gemini key or service unavailable in your country.',
+    'مفتاح Gemini غير صالح أو الخدمة غير متاحة في بلدك.',
+  ],
+  "L'assistant est indisponible pour le moment. Réessaie.": [
+    'The assistant is unavailable right now. Try again.',
+    'المساعد غير متاح حاليًا. حاول مرة أخرى.',
+  ],
 };
