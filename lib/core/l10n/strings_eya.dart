@@ -106,4 +106,31 @@ const Map<String, List<String>> kStringsEya = {
   'Disponible le': ['Available on', 'متاح يوم'],
   'Effacer': ['Clear', 'مسح'],
   'Appliquer': ['Apply', 'تطبيق'],
+  'Profil du tuteur': ['Tutor profile', 'ملف المدرّس'],
+  'Impossible de charger le profil.': [
+    'Unable to load the profile.',
+    'تعذّر تحميل الملف الشخصي.',
+  ],
+  'Tuteur introuvable': ['Tutor not found', 'المدرّس غير موجود'],
+  'Avis': ['Reviews', 'التقييمات'],
+  'Ses offres': ['Their offers', 'عروضه'],
+  'Impossible de charger les avis.': [
+    'Unable to load reviews.',
+    'تعذّر تحميل التقييمات.',
+  ],
+  'Aucun avis pour le moment': ['No reviews yet', 'لا توجد تقييمات بعد'],
+  'Tu ne peux pas évaluer cette séance.': [
+    'You cannot review this session.',
+    'لا يمكنك تقييم هذه الحصة.',
+  ],
+  'Merci pour ton avis !': [
+    'Thank you for your review!',
+    'شكرًا على تقييمك!',
+  ],
+  'Choisis une note de 1 à 5 étoiles': [
+    'Choose a rating from 1 to 5 stars',
+    'اختر تقييمًا من 1 إلى 5 نجوم',
+  ],
+  'Ton commentaire': ['Your comment', 'تعليقك'],
+  "Publier l'avis": ['Publish review', 'نشر التقييم'],
 };

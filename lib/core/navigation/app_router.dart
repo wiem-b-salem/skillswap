@@ -10,6 +10,8 @@ import '../../features/offers/screens/my_offers_screen.dart';
 import '../../features/offers/screens/offer_detail_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/quiz/screens/quiz_screen.dart';
+import '../../features/reviews/screens/review_screen.dart';
+import '../../features/reviews/screens/tutor_profile_screen.dart';
 import '../../features/settings/screens/about_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
 import '../../features/wallet/screens/wallet_screen.dart';
@@ -32,10 +34,7 @@ abstract final class AppRouter {
     switch (settings.name) {
       // ---------- Offres et avis ----------
       case AppRoutes.tutorProfile:
-        return PlaceholderScreen(
-          title: 'Profil du tuteur',
-          info: 'Argument tutorId : $args',
-        );
+        return TutorProfileScreen(tutorId: args as String);
       case AppRoutes.offerDetail:
         return OfferDetailScreen(offerId: args as String);
       case AppRoutes.createOffer:
@@ -43,10 +42,7 @@ abstract final class AppRouter {
       case AppRoutes.myOffers:
         return const MyOffersScreen();
       case AppRoutes.review:
-        return PlaceholderScreen(
-          title: 'Avis',
-          info: 'Argument bookingId : $args',
-        );
+        return ReviewScreen(bookingId: args as String);
 
       // ---------- Réservations et crédits ----------
       case AppRoutes.booking:

@@ -46,12 +46,22 @@ class _MainShellState extends State<MainShell> {
   @override
   void dispose() {
     _bookingNotifier?.stop();
+    for (final controller in _heroControllers) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
   final List<GlobalKey<NavigatorState>> _navKeys = List.generate(
     4,
     (_) => GlobalKey<NavigatorState>(),
+  );
+
+  // Sans contrôleur, les animations Hero ne marchent pas dans un navigateur
+  // imbriqué.
+  final List<HeroController> _heroControllers = List.generate(
+    4,
+    (_) => MaterialApp.createMaterialHeroController(),
   );
 
   static final List<Widget Function()> _roots = [
@@ -114,9 +124,12 @@ class _MainShellState extends State<MainShell> {
                 index: _index,
                 children: List.generate(
                   4,
-                  (i) => Navigator(
-                    key: _navKeys[i],
-                    onGenerateRoute: (settings) => _routeFor(i, settings),
+                  (i) => HeroControllerScope(
+                    controller: _heroControllers[i],
+                    child: Navigator(
+                      key: _navKeys[i],
+                      onGenerateRoute: (settings) => _routeFor(i, settings),
+                    ),
                   ),
                 ),
               ),
