@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Sans serveur, c'est le téléphone d'une utilisatrice qui rembourse ou paie
+// l'autre : un compte connecté peut donc modifier les crédits et la note des
+// autres. Acceptable pour un projet scolaire, pas pour une vraie application.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function onlyChanges(fields) {
+      return request.resource.data.diff(resource.data)
+        .affectedKeys().hasOnly(fields);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow update: if signedIn() && (
+        request.auth.uid == uid ||
+        onlyChanges(['credits', 'ratingAvg', 'ratingCount'])
+      );
+    }
+
+    match /offers/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.tutorId == request.auth.uid;
+      allow update: if signedIn() && (
+        (resource.data.tutorId == request.auth.uid
+          && request.resource.data.tutorId == request.auth.uid) ||
+        onlyChanges(['ratingAvg', 'ratingCount'])
+      );
+      allow delete: if signedIn()
+        && resource.data.tutorId == request.auth.uid;
+    }
+
+    match /bookings/{id} {
+      function isMember() {
+        return resource.data.studentId == request.auth.uid
+          || resource.data.tutorId == request.auth.uid;
+      }
+
+      allow get: if signedIn() && (resource == null || isMember());
+      allow list: if signedIn() && isMember();
+      allow create: if signedIn()
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.tutorId != request.auth.uid;
+      allow update: if signedIn() && isMember()
+        && onlyChanges(['status', 'meetingInfo', 'reviewed']);
+    }
+
+    match /reviews/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+    }
+
+    match /transactions/{id} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn();
+    }
+  }
+}

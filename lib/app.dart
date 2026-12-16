@@ -38,8 +38,8 @@ class SkillSwapApp extends StatelessWidget {
           return MaterialApp(
             title: 'SkillSwap',
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
+            theme: AppTheme.light(settings.locale.languageCode),
+            darkTheme: AppTheme.dark(settings.locale.languageCode),
             themeMode: settings.themeMode,
             locale: settings.locale,
             supportedLocales: AppLocalizations.supportedLocales,

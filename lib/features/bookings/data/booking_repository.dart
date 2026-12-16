@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../../core/cache/local_cache.dart';
 import '../../../core/models/booking_model.dart';
 import '../../../core/models/model_constants.dart';
 import '../../wallet/data/wallet_repository.dart';
@@ -131,15 +132,11 @@ class FirestoreBookingRepository implements BookingRepository {
 
   // Le tri se fait dans l'application : aucun index Firestore à créer.
   Stream<List<BookingModel>> _watch(String field, String uid) {
-    return _db
-        .collection('bookings')
-        .where(field, isEqualTo: uid)
-        .snapshots()
-        .map(
-          (s) => sortBookings(
-            s.docs.map((d) => BookingModel.fromMap(d.data(), d.id)).toList(),
-          ),
-        );
+    return LocalCache.watch(
+      key: 'bookings_${field}_$uid',
+      query: _db.collection('bookings').where(field, isEqualTo: uid),
+      fromMap: BookingModel.fromMap,
+    ).map(sortBookings);
   }
 }
 

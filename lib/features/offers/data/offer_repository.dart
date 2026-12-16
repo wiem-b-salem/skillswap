@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../../core/cache/local_cache.dart';
 import '../../../core/models/offer_model.dart';
 
 class OfferRepository {
@@ -17,11 +18,14 @@ class OfferRepository {
 
   /// Offres actives de tous les tuteurs, de la plus récente à la plus ancienne.
   Stream<List<OfferModel>> watchActiveOffers() =>
-      _watch(_offers.where('isActive', isEqualTo: true));
+      _watch('offers_active', _offers.where('isActive', isEqualTo: true));
 
   /// Offres d'un tuteur, actives ou non.
   Stream<List<OfferModel>> watchTutorOffers(String tutorId) =>
-      _watch(_offers.where('tutorId', isEqualTo: tutorId));
+      _watch(
+        'offers_tutor_$tutorId',
+        _offers.where('tutorId', isEqualTo: tutorId),
+      );
 
   Stream<OfferModel?> watchOffer(String id) {
     return _offers.doc(id).snapshots().map((doc) {
@@ -52,13 +56,16 @@ class OfferRepository {
       _offers.doc(id).update({'isActive': isActive});
 
   // Le tri se fait dans l'application : aucun index Firestore à créer.
-  Stream<List<OfferModel>> _watch(Query<Map<String, dynamic>> query) {
-    return query.snapshots().map((snapshot) {
-      final offers = snapshot.docs
-          .map((doc) => OfferModel.fromMap(doc.data(), doc.id))
-          .toList();
-      offers.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      return offers;
-    });
+  Stream<List<OfferModel>> _watch(
+    String cacheKey,
+    Query<Map<String, dynamic>> query,
+  ) {
+    return LocalCache.watch(
+      key: cacheKey,
+      query: query,
+      fromMap: OfferModel.fromMap,
+    ).map(
+      (offers) => offers..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+    );
   }
 }

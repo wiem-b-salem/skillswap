@@ -4,8 +4,21 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 abstract final class AppTheme {
-  static ThemeData get light => _build(Brightness.light);
-  static ThemeData get dark => _build(Brightness.dark);
+  /// Police Poppins, ou Cairo quand l'application est en arabe.
+  static ThemeData light(String language) =>
+      _build(Brightness.light, isArabic: language == 'ar');
+  static ThemeData dark(String language) =>
+      _build(Brightness.dark, isArabic: language == 'ar');
+
+  static TextStyle _font(
+    bool isArabic, {
+    required double fontSize,
+    required FontWeight fontWeight,
+    Color? color,
+  }) {
+    final font = isArabic ? GoogleFonts.cairo : GoogleFonts.poppins;
+    return font(fontSize: fontSize, fontWeight: fontWeight, color: color);
+  }
 
   static OutlineInputBorder _inputBorder(Color color, [double width = 1]) {
     return OutlineInputBorder(
@@ -14,7 +27,7 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData _build(Brightness brightness) {
+  static ThemeData _build(Brightness brightness, {required bool isArabic}) {
     final isDark = brightness == Brightness.dark;
     final background = isDark
         ? AppColors.darkBackground
@@ -42,15 +55,19 @@ abstract final class AppTheme {
 
     return base.copyWith(
       scaffoldBackgroundColor: background,
-      textTheme: GoogleFonts.poppinsTextTheme(base.textTheme)
-          .apply(bodyColor: text, displayColor: text),
+      textTheme:
+          (isArabic
+                  ? GoogleFonts.cairoTextTheme(base.textTheme)
+                  : GoogleFonts.poppinsTextTheme(base.textTheme))
+              .apply(bodyColor: text, displayColor: text),
       appBarTheme: AppBarTheme(
         backgroundColor: background,
         foregroundColor: text,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.poppins(
+        titleTextStyle: _font(
+          isArabic,
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: text,
@@ -74,7 +91,8 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: GoogleFonts.poppins(
+          textStyle: _font(
+            isArabic,
             fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
@@ -88,7 +106,8 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: GoogleFonts.poppins(
+          textStyle: _font(
+            isArabic,
             fontSize: 15,
             fontWeight: FontWeight.w500,
           ),

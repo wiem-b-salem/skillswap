@@ -133,4 +133,9 @@ const Map<String, List<String>> kStringsEya = {
   ],
   'Ton commentaire': ['Your comment', 'تعليقك'],
   "Publier l'avis": ['Publish review', 'نشر التقييم'],
+  'Page introuvable': ['Page not found', 'الصفحة غير موجودة'],
+  'Hors ligne : dernières données enregistrées': [
+    'Offline: last saved data',
+    'غير متصل: آخر البيانات المحفوظة',
+  ],
 };
