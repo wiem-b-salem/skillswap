@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "319429248205-tvq4qet1tobbjb21i47acifpjo7pd8vv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tekup.skillswap",
+            "certificate_hash": "3ba211fdb42bf9959794e850e076d6e816ad0e20"
+          }
+        },
+        {
           "client_id": "319429248205-4bc8mt6aggb5143rme2n6c9gcsvtos26.apps.googleusercontent.com",
           "client_type": 3
         }
