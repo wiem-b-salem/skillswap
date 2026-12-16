@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'app.dart';
+import 'core/cache/local_cache.dart';
 import 'features/ads/services/interstitial_ad_service.dart';
 import 'features/notifications/services/notification_service.dart';
 import 'firebase_options.dart';
@@ -14,6 +15,7 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  await LocalCache.init();
   await NotificationService.instance.init();
   MobileAds.instance
       .initialize()

@@ -6,6 +6,7 @@ import 'app_router.dart';
 import 'shell_keys.dart';
 import 'tab_roots.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/offline_banner.dart';
 
 import 'package:provider/provider.dart';
 
@@ -134,6 +135,7 @@ class _MainShellState extends State<MainShell> {
                 ),
               ),
             ),
+            const OfflineBanner(),
             if (_index == 0) const AdBanner(),
           ],
         ),

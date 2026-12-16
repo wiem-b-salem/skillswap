@@ -18,7 +18,7 @@ import '../../features/wallet/screens/wallet_screen.dart';
 import '../models/booking_model.dart';
 import '../models/offer_model.dart';
 import '../routes/app_routes.dart';
-import 'placeholder_screen.dart';
+import 'not_found_screen.dart';
 
 abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
@@ -69,10 +69,7 @@ abstract final class AppRouter {
         return const AiAssistantScreen();
 
       default:
-        return PlaceholderScreen(
-          title: 'Page introuvable',
-          info: 'Route : ${settings.name}',
-        );
+        return const NotFoundScreen();
     }
   }
 }

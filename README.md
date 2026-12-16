@@ -13,19 +13,22 @@ Projet d'équipe de 3 : **Mariem**, **Eya**, **Wiem**. Durée : 4 semaines (3 no
 | Authentification : email, Google, crédits de bienvenue | Mariem | Terminée |
 | Splash (Lottie) et Onboarding | Mariem | Terminée |
 | Navigation (BottomNavigationBar, Drawer) | Mariem | Terminée |
-| | Langues FR/EN/AR et RTL, thème conservé | Mariem | Terminée |
+| Langues FR/EN/AR et RTL, thème conservé | Mariem | Terminée |
 | Profil et Paramètres | Mariem | Terminée |
 | NotificationService | Mariem | Terminée |
 | Quiz du jour et publicités | Mariem | Terminée |
 | Bonus : assistant IA Gemini | Mariem | Terminée |
-| Catalogue, découverte, avis (offres, Explorer, profil tuteur, hors ligne) | Eya | À compléter |
-| Réservation, crédits, séances, notifications, paiement | Wiem | À compléter |
+| Offres, Accueil, Explorer, avis, profil du tuteur | Eya, repris par Mariem | Terminée |
+| Bonus : mode hors ligne (Hive) | Eya, repris par Mariem | Terminée |
+| Réservation et paiement en crédits | Wiem | Terminée |
+| Confirmation, séances, portefeuille, notifications, recharge simulée | Wiem, repris par Mariem | Terminée |
+| Bonus : recharge Stripe en mode test | Wiem | Recharge simulée en secours |
 
 ## Technologies
 
 Flutter, Firebase (Authentication, Cloud Firestore, Messaging), Provider pour l'état, architecture « feature-first » avec le pattern repository.
 
-Principaux packages : `firebase_core`, `firebase_auth`, `cloud_firestore`, `firebase_messaging`, `google_sign_in`, `provider`, `intl`, `shared_preferences`, `http`, `flutter_local_notifications`, `lottie`, `google_fonts`, `google_mobile_ads`, `flutter_rating_bar`.
+Principaux packages : `firebase_core`, `firebase_auth`, `cloud_firestore`, `firebase_messaging`, `google_sign_in`, `provider`, `intl`, `shared_preferences`, `http`, `flutter_local_notifications`, `lottie`, `google_fonts`, `google_mobile_ads`, `flutter_rating_bar`, `hive`, `hive_flutter`.
 
 > `google_fonts` est volontairement fixé en version 8.x : la version 9 est incompatible avec le thème actuel du projet.
 
@@ -53,22 +56,25 @@ Android uniquement : Firebase n'est configuré que pour Android.
 
 ```
 lib/
-├─ main.dart                 initialisation de Firebase
+├─ main.dart                 initialisation de Firebase, du cache et des notifications
 ├─ app.dart                  MaterialApp, thèmes, providers, routes
-├─ firebase_options.dart     généré par FlutterFire (Android)
 ├─ core/
-│  ├─ routes/app_routes.dart       noms de routes de toute l'application
-│  ├─ theme/                       AppColors, AppTheme (clair et sombre)
-│  ├─ widgets/                     composants partagés (import : widgets.dart)
-│  ├─ models/                      modèles Firestore et constantes
-│  └─ utils/                       validateurs, dates Firestore
+│  ├─ cache/                 copie locale Hive et état de la connexion
+│  ├─ l10n/                  traductions FR, EN, AR
+│  ├─ models/                modèles Firestore et constantes
+│  ├─ navigation/            onglets, menu latéral, routeur central
+│  ├─ routes/app_routes.dart noms de routes
+│  ├─ theme/                 couleurs et thèmes (Poppins, Cairo en arabe)
+│  ├─ utils/                 validateurs, dates
+│  └─ widgets/               composants partagés
 └─ features/
-   ├─ auth/                        Mariem (data, providers, screens)
-   ├─ offers, explore, reviews     Eya
-   └─ bookings, wallet, notifications   Wiem
+   ├─ auth, splash, onboarding, profile, settings
+   ├─ offers, explore, reviews
+   ├─ bookings, wallet, notifications
+   └─ quiz, ads, ai_assistant
 ```
 
-Chacune ne modifie que ses propres dossiers `features`. Les fichiers de `core/`, `app.dart` et `pubspec.yaml` sont gérés par Mariem : demander avant de les modifier.
+Chaque fonctionnalité suit le même chemin : écran, provider, repository, puis Firebase ou API.
 
 ## Base de données Firestore
 
@@ -80,7 +86,7 @@ Règle des crédits : 10 crédits de bienvenue à l'inscription ; le prix est d�
 ## Routes
 
 Les noms de routes sont dans `AppRoutes` (`lib/core/routes/app_routes.dart`), avec l'argument attendu en commentaire. Exemple : `Navigator.pushNamed(context, AppRoutes.offerDetail, arguments: offerId);`.
-Les routes `login` et `register` sont déjà branchées dans `app.dart`. Les autres routes sont à ajouter par la personne qui crée l'écran.
+Les routes `onboarding`, `home`, `login` et `register` sont dans `app.dart`, les autres dans `core/navigation/app_router.dart`.
 
 ## Utiliser le thème et les composants
 
@@ -101,25 +107,31 @@ Pour revoir l'Onboarding pendant les tests : effacer les données de l'applicati
 
 Les animations sont dans `assets/lottie/` (dossier déjà déclaré dans `pubspec.yaml`). Pour en ajouter une (par exemple celle de l'écran de confirmation), déposer le fichier `.json` dans ce dossier et l'utiliser avec `Lottie.asset('assets/lottie/<nom>.json', repeat: false)`. Après avoir récupéré la dernière version de `develop`, lancer `flutter pub get`.
 
-## Navigation : comment brancher son écran
+## Navigation
 
-Après la connexion, `AuthGate` affiche `MainShell` (`lib/core/navigation/main_shell.dart`) : une barre du bas à 4 onglets (Accueil, Explorer, Mes séances, Profil), **une pile de navigation par onglet**, et un menu latéral (Drawer).
+Après la connexion, `AuthGate` affiche `MainShell` : une barre du bas à 4 onglets (Accueil, Explorer, Mes séances, Profil), **une pile de navigation par onglet**, et un menu latéral (Drawer).
 
-**1. Écran qui s'ouvre depuis un autre écran** (profil du tuteur, détail d'une offre, réservation, paiement...) : ouvrir `lib/core/navigation/app_router.dart` et remplacer le `PlaceholderScreen` de **votre** route par votre écran. L'argument de la route est dans la variable `args`.
+- Écrans des onglets : `core/navigation/tab_roots.dart`.
+- Autres écrans et leurs arguments : `core/navigation/app_router.dart`.
+- Ouvrir un écran : `Navigator.of(context).pushNamed(AppRoutes.offerDetail, arguments: offer.id);`
 
-**2. Écran racine d'un onglet** : ouvrir `lib/core/navigation/tab_roots.dart` et remplacer l'écran provisoire de votre onglet (Eya : `home()` et `explore()` ; Wiem : `sessions()`).
+Depuis un onglet, la page s'ouvre dans la pile de l'onglet. Depuis le menu latéral ou une notification, elle s'ouvre en plein écran.
 
-**3. Menu latéral** : dans l'`AppBar` d'un écran d'onglet, ajouter `leading: const AppMenuButton()`.
+## Réservations et crédits
 
-**4. Ouvrir un écran** :
+Statuts : en attente, puis acceptée, refusée ou annulée ; une séance acceptée peut être terminée ou annulée (`booking_state_machine.dart`).
 
-```dart
-Navigator.of(context).pushNamed(AppRoutes.offerDetail, arguments: offer.id);
-```
+Chaque changement de statut et son mouvement de crédits sont faits dans **une seule transaction Firestore**, qui relit d'abord le statut : un double appui ne peut pas rembourser ou payer deux fois.
 
-Depuis un onglet, la page s'ouvre dans la pile de l'onglet (la barre du bas reste visible). Les pages ouvertes depuis le menu latéral s'ouvrent en plein écran.
+La recharge du portefeuille est **simulée** : aucun argent réel n'est débité.
 
-Ne modifier que les lignes qui portent son prénom dans ces deux fichiers, pour éviter les conflits. Les noms de routes sont dans `AppRoutes`.
+## Avis
+
+Un seul avis par séance terminée. L'avis, la séance et les notes moyennes du tuteur et de l'offre sont mis à jour dans la même transaction.
+
+## Mode hors ligne
+
+`LocalCache` (`lib/core/cache/`) garde une copie Hive des listes d'offres et de séances. Sans connexion, elles restent consultables et un bandeau l'indique. Réserver, payer ou changer un statut demande une connexion.
 
 ## Traductions FR/EN/AR et affichage RTL
 
@@ -136,41 +148,15 @@ Ne modifier que les lignes qui portent son prénom dans ces deux fichiers, pour 
 
 ## Notifications
 
-Le service est dans `lib/features/notifications/services/notification_service.dart` (accès : `NotificationService.instance`). Il est initialisé dans `main.dart`, et il demande l'autorisation, récupère le jeton Firebase Messaging et l'enregistre dans `users/{uid}.fcmToken` quand l'utilisatrice arrive dans l'application.
+- `NotificationService` : autorisation, affichage, programmation et ouverture de l'écran au clic.
+- `BookingNotifier` : écoute les séances tant que l'application est ouverte. Il prévient le tuteur d'une demande ou d'une annulation, et l'élève d'une acceptation, d'un refus, d'une annulation ou de la fin d'une séance. Un changement survenu application fermée est signalé à l'ouverture suivante.
+- Rappel programmé une heure avant chaque séance acceptée ; il s'affiche aussi application fermée.
 
-**Afficher une notification tout de suite** (par exemple : demande de séance reçue, séance acceptée ou refusée) :
+Firebase Messaging est intégré (jeton enregistré dans `users/{uid}.fcmToken`, réception gérée) ; l'envoi depuis la console Firebase n'a pas encore été validé.
 
-```dart
-await NotificationService.instance.show(
-  id: booking.id.hashCode,
-  title: 'Nouvelle demande',
-  body: 'Une étudiante souhaite réserver une séance.',
-  route: AppRoutes.sessionDetail, // écran ouvert au clic
-  argument: booking.id,           // argument de la route
-);
-```
+Limite : prévenir un autre téléphone quand l'application y est fermée demande un serveur, non prévu dans ce projet.
 
-**Programmer un rappel** (par exemple 1 heure avant la séance) :
-
-```dart
-await NotificationService.instance.schedule(
-  id: ('rappel_' + booking.id).hashCode,
-  title: 'Rappel',
-  body: 'Ta séance commence dans une heure.',
-  when: booking.date.subtract(const Duration(hours: 1)),
-  route: AppRoutes.sessionDetail,
-  argument: booking.id,
-);
-await NotificationService.instance.cancel(('rappel_' + booking.id).hashCode); // annuler
-```
-
-**Déclencher la notification d'un tuteur** : écouter dans Firestore les réservations `bookings` où `tutorId` est l'utilisatrice et le statut est `pending`, et appeler `show` pour chaque nouveau document (`docChanges` de type `added`) tant que l'application est ouverte.
-
-Un clic sur la notification ouvre la route indiquée, application ouverte, en arrière-plan ou fermée.Firebase Messaging est intégré (jeton enregistré dans `users/{uid}.fcmToken`, réception et affichage gérés dans le code) ; l'envoi d'un message depuis la console Firebase n'a pas encore été validé.
-
-Limite : une notification envoyée d'un téléphone à un autre quand l'application est fermée demande un serveur (Cloud Functions), non disponible avec le plan gratuit. Les notifications sont locales (déclenchées par une action ou programmées).
-
-Bouton de test : Menu, Paramètres, section « Notifications ».
+Test : Menu, Paramètres, section « Notifications ».
 
 ## Quiz du jour
 
@@ -179,7 +165,7 @@ Bouton de test : Menu, Paramètres, section « Notifications ».
 ## Publicités (identifiants de test Google)
 
 - **Bannière** : `AdBanner` (`lib/features/ads/widgets/ad_banner.dart`), affichée sur l'onglet Accueil par `MainShell`. Elle reste invisible tant qu'elle n'est pas chargée.
-- **Interstitielle** : `InterstitialAdService.instance.show()` (`lib/features/ads/services/interstitial_ad_service.dart`). Elle est déjà appelée à la fin du quiz. **Wiem** : appeler `InterstitialAdService.instance.show();` quand l'écran de confirmation de réservation s'affiche.
+- **Interstitielle** : `InterstitialAdService.instance.show()` (`lib/features/ads/services/interstitial_ad_service.dart`). Elle est affichée à la fin du quiz et après la confirmation d'une réservation.
 - Les identifiants sont ceux de **test** fournis par Google : aucune vraie publicité n'est diffusée. À remplacer par de vrais identifiants AdMob avant toute publication.
 
 ## Savoir qui est connecté
@@ -192,7 +178,7 @@ final user = context.watch<AuthProvider>().user; // UserModel? (null si non conn
 final uid = context.read<AuthProvider>().user!.uid;
 ```
 
-L'écran de départ est choisi par `AuthGate` : chargement, Connexion si personne n'est connecté, sinon l'accueil. L'accueil actuel (`HomePlaceholderScreen`) est **provisoire** : il sera remplacé par la navigation (tâche 5).
+L'écran de départ est choisi par `AuthGate` : chargement, Connexion si personne n'est connecté, sinon l'accueil.
 
 ## Ajouter son provider
 
@@ -200,10 +186,14 @@ Dans `lib/app.dart`, ajouter une ligne dans la liste `providers` du `MultiProvid
 
 ## Points à connaître
 
-- Les textes des écrans sont pour l'instant écrits en français dans le code : ils seront remplacés par des traductions FR/EN/AR (tâche 6).
-- Firestore est en « mode test » (règles ouvertes) : elles expirent après 30 jours. Les vraies règles de sécurité seront ajoutées avant la fin du projet.
-- Une identification AdMob **de test** est utilisée : aucune publicité réelle.
-- Les clés secrètes (Gemini, Stripe) ne doivent jamais être poussées sur GitHub.
+- Les règles de sécurité Firestore sont dans `firestore.rules`, à publier dans la console Firebase (Firestore Database, Règles).
+- Sans serveur, c'est le téléphone d'une utilisatrice qui rembourse ou paie l'autre : les règles laissent donc un compte connecté modifier les crédits d'un autre. Acceptable pour un projet scolaire, pas pour une vraie application.
+- Les publicités utilisent les identifiants de test de Google.
+- Les clés secrètes ne doivent jamais être poussées sur GitHub.
+
+## Tests
+
+`flutter analyze`, puis `flutter test` : machine d'états, crédits, filtres, notifications, notes moyennes et cache.
 
 ## Assistant IA (Gemini)
 
