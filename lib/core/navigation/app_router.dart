@@ -12,6 +12,7 @@ import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/quiz/screens/quiz_screen.dart';
 import '../../features/settings/screens/about_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
+import '../../features/wallet/screens/wallet_screen.dart';
 import '../models/booking_model.dart';
 import '../models/offer_model.dart';
 import '../routes/app_routes.dart';
@@ -57,7 +58,7 @@ abstract final class AppRouter {
       case AppRoutes.sessionDetail:
         return SessionDetailScreen(bookingId: args as String);
       case AppRoutes.wallet:
-        return const PlaceholderScreen(title: 'Portefeuille');
+        return const WalletScreen();
 
       // ---------- Mariem ----------
       case AppRoutes.quiz:

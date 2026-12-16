@@ -15,6 +15,9 @@ class InsufficientCreditsException implements Exception {
 abstract class WalletRepository {
   Stream<int> watchBalance(String uid);
   Stream<List<TransactionModel>> watchTransactions(String uid);
+
+  /// Atomique : ajoute les crédits et une transaction `topup`.
+  Future<void> topUp(String uid, int credits);
 }
 
 class FirestoreWalletRepository implements WalletRepository {
@@ -44,6 +47,25 @@ class FirestoreWalletRepository implements WalletRepository {
           return transactions;
         });
   }
+
+  @override
+  Future<void> topUp(String uid, int credits) async {
+    final userRef = _db.collection('users').doc(uid);
+    final txRef = _db.collection('transactions').doc();
+
+    await _db.runTransaction((t) async {
+      final snap = await t.get(userRef);
+      final balance = (snap.data()?['credits'] as num?)?.toInt() ?? 0;
+      t.update(userRef, {'credits': balance + credits});
+      t.set(txRef, {
+        'userId': uid,
+        'type': TransactionType.topup,
+        'amount': credits,
+        'label': 'Recharge',
+        'createdAt': Timestamp.now(),
+      });
+    });
+  }
 }
 
 /// Version en mémoire, utilisée par les tests.
@@ -72,7 +94,7 @@ class MockWalletRepository implements WalletRepository {
     String uid,
     int amount, {
     required String type,
-    required String bookingId,
+    String? bookingId,
     required String label,
   }) {
     _balances[uid] = _balance(uid) + amount;
@@ -90,6 +112,10 @@ class MockWalletRepository implements WalletRepository {
     );
     _changes.add(null);
   }
+
+  @override
+  Future<void> topUp(String uid, int credits) async =>
+      add(uid, credits, type: TransactionType.topup, label: 'Recharge');
 
   List<TransactionModel> _of(String uid) =>
       _txs.where((t) => t.userId == uid).toList();

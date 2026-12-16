@@ -10,7 +10,10 @@ import '../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 import '../../features/auth/providers/auth_provider.dart';
+import '../../features/bookings/providers/booking_provider.dart';
+import '../../features/notifications/services/booking_notifier.dart';
 import '../../features/notifications/services/notification_service.dart';
+import '../../features/settings/providers/settings_provider.dart';
 import '../../features/ads/widgets/ad_banner.dart';
 
 class MainShell extends StatefulWidget {
@@ -22,6 +25,7 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _index = 0;
+  BookingNotifier? _bookingNotifier;
 
   @override
   void initState() {
@@ -29,7 +33,20 @@ class _MainShellState extends State<MainShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final uid = context.read<AuthProvider>().user?.uid;
       NotificationService.instance.onAppReady(uid);
+      if (uid == null) return;
+      final settings = context.read<SettingsProvider>();
+      _bookingNotifier = BookingNotifier(
+        uid: uid,
+        bookings: context.read<BookingProvider>(),
+        l10n: () => AppLocalizations(settings.locale),
+      )..start();
     });
+  }
+
+  @override
+  void dispose() {
+    _bookingNotifier?.stop();
+    super.dispose();
   }
 
   final List<GlobalKey<NavigatorState>> _navKeys = List.generate(

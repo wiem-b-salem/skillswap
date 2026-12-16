@@ -106,4 +106,54 @@ const Map<String, List<String>> kStringsWiem = {
   ],
   'Séance terminée': ['Session completed', 'انتهت الحصة'],
   'Laisser un avis': ['Leave a review', 'ترك تقييم'],
+  'Mon solde': ['My balance', 'رصيدي'],
+  'Recharger': ['Top up', 'شحن الرصيد'],
+  'Recharger mes crédits': ['Top up my credits', 'شحن رصيدي'],
+  "Paiement simulé : aucun argent réel n'est débité.": [
+    'Simulated payment: no real money is charged.',
+    'دفع تجريبي: لن يُخصم أي مبلغ حقيقي.',
+  ],
+  'Payer {n} DT': ['Pay {n} TND', 'ادفع {n} دينار'],
+  'Crédits ajoutés': ['Credits added', 'تمت إضافة الرصيد'],
+  'Historique': ['History', 'السجل'],
+  "Impossible de charger l'historique.": [
+    'Unable to load the history.',
+    'تعذّر تحميل السجل.',
+  ],
+  'Aucun mouvement pour le moment.': [
+    'No activity yet.',
+    'لا توجد عمليات حاليًا.',
+  ],
+  'Bienvenue': ['Welcome', 'هدية الترحيب'],
+  'Recharge': ['Top-up', 'شحن'],
+  'Séance réservée': ['Session booked', 'حجز حصة'],
+  'Remboursement': ['Refund', 'استرجاع'],
+  'Séance donnée': ['Session taught', 'حصة مقدَّمة'],
+  'Mouvement': ['Activity', 'عملية'],
+  'Nouvelle demande': ['New request', 'طلب جديد'],
+  '{student} souhaite réserver : {offer}': [
+    '{student} wants to book: {offer}',
+    '{student} يريد حجز: {offer}',
+  ],
+  '{tutor} a accepté ta demande : {offer}': [
+    '{tutor} accepted your request: {offer}',
+    'قبل {tutor} طلبك: {offer}',
+  ],
+  'Tes crédits te sont rendus : {offer}': [
+    'Your credits have been returned: {offer}',
+    'أُعيد إليك رصيدك: {offer}',
+  ],
+  '{student} a annulé : {offer}': [
+    '{student} cancelled: {offer}',
+    'ألغى {student}: {offer}',
+  ],
+  'Donne ton avis sur : {offer}': [
+    'Leave a review for: {offer}',
+    'قيّم: {offer}',
+  ],
+  'Rappel de séance': ['Session reminder', 'تذكير بالحصة'],
+  'Ta séance commence dans une heure : {offer}': [
+    'Your session starts in one hour: {offer}',
+    'تبدأ حصتك بعد ساعة: {offer}',
+  ],
 };

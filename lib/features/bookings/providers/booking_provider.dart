@@ -13,6 +13,7 @@ class BookingProvider extends ChangeNotifier {
 
   bool _isLoading = false;
   String? _error;
+  final Set<String> _ownChanges = {};
 
   bool get isLoading => _isLoading;
 
@@ -51,15 +52,26 @@ class BookingProvider extends ChangeNotifier {
     String bookingId,
     String status, {
     String? meetingInfo,
-  }) {
-    return _run(
+  }) async {
+    final change = '$bookingId|$status';
+    _ownChanges.add(change);
+    final ok = await _run(
       () => _repository.changeStatus(
         bookingId,
         status,
         meetingInfo: meetingInfo,
       ),
     );
+    if (!ok) _ownChanges.remove(change);
+    return ok;
   }
+
+  /// Changement fait sur ce téléphone : inutile de s'en notifier soi-même.
+  bool isOwnChange(String bookingId, String status) =>
+      _ownChanges.contains('$bookingId|$status');
+
+  /// À chaque connexion : les actions du compte précédent ne comptent plus.
+  void clearOwnChanges() => _ownChanges.clear();
 
   Future<bool> setMeetingInfo(String bookingId, String meetingInfo) =>
       _run(() => _repository.setMeetingInfo(bookingId, meetingInfo));
